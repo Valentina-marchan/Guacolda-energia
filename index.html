@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe · Guacolda Energía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4C4C4C;--ink2:#2B2B2B;--mute:#5E5E5E;--line:#D9D9D9;--block:#BFBFBF;--soft:#F4F4F4;--acc:#FB9105;--tb:52px}
+*{box-sizing:border-box}
+html{scroll-padding-top:150px}
+body{margin:0;font-family:'Work Sans',system-ui,sans-serif;color:var(--ink);background:#E6E6E6;font-size:16px;line-height:1.6}
+h1,h2,.play{font-family:'Play',sans-serif;font-weight:700;color:var(--ink2);line-height:1.15;margin:0}
+h1{font-size:52px}h2{font-size:34px}
+h3{font-family:'Work Sans',sans-serif;font-weight:600;font-size:20px;line-height:1.3;color:var(--ink2);margin:0}
+h4{margin:0}
+p{margin:0}
+a{color:var(--ink2);text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #1A1A1A;outline-offset:2px;box-shadow:0 0 0 7px rgba(251,145,5,.6)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:8px;background:#1A1A1A;color:#fff;padding:10px 14px;z-index:60;border-radius:4px;transform:translateY(-200%);opacity:0}
+.skip:focus{transform:none;opacity:1}
+[tabindex="-1"]:focus{outline:none;box-shadow:none}
+
+/* ---------- Barra de herramientas del wireframe (no es parte del sitio) ---------- */
+.toolbar{position:fixed;top:0;left:0;right:0;height:var(--tb);background:#1C1C1C;color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;z-index:100;font-size:14px}
+.toolbar a{color:#fff}
+.tb-title{font-family:'Play';font-weight:700;white-space:nowrap;text-decoration:none}
+.tb-title small{font-family:'Work Sans';font-weight:400;color:#CFCFCF;margin-left:6px}
+.toolbar select{font:inherit;font-size:14px;background:#2E2E2E;color:#fff;border:1px solid #777;border-radius:4px;padding:6px 8px;max-width:300px;min-height:36px}
+.tb-spacer{flex:1}
+.seg{display:inline-flex;border:1px solid #777;border-radius:6px;overflow:hidden}
+.seg button{background:transparent;color:#fff;border:0;padding:7px 12px;font-size:14px;cursor:pointer;min-height:36px}
+.seg button+button{border-left:1px solid #777}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#1A1A1A;font-weight:600}
+.tb-btn{background:transparent;color:#fff;border:1px solid #777;border-radius:6px;padding:7px 12px;font-size:14px;cursor:pointer;min-height:36px}
+.tb-btn[aria-pressed="true"]{background:var(--acc);color:#1A1A1A;border-color:var(--acc);font-weight:600}
+@media (max-width:820px){.tb-title small,.tb-select-wrap{display:none}}
+@media (max-width:560px){.seg .lbl-long{display:none}}
+
+.stage{padding-top:var(--tb);transition:margin-right .2s}
+body.notes-open .stage{margin-right:360px}
+.frame{container:site/inline-size;background:#fff;margin:0 auto;max-width:1440px;min-height:calc(100vh - var(--tb));position:relative}
+.frame.is-mobile{max-width:375px;margin:28px auto;border:1px solid var(--block);box-shadow:0 14px 40px rgba(0,0,0,.18)}
+
+/* Panel de notas UX */
+.notes{position:fixed;top:var(--tb);right:0;bottom:0;width:360px;background:#FAFAFA;border-left:1px solid var(--line);overflow:auto;padding:22px 22px 40px;z-index:90;font-size:14px;line-height:1.55;display:none}
+body.notes-open .notes{display:block}
+.notes h2{font-size:22px;margin-bottom:4px}
+.notes .route{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#EDEDED;padding:2px 6px;border-radius:3px;color:var(--ink2)}
+.notes ul{padding-left:18px;margin:12px 0 0}
+.notes li{margin-bottom:10px}
+.notes h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin-top:22px}
+.cms-tag{display:inline-block;background:#FFF1DE;color:#4A2C00;border:1px solid #F2C27E;border-radius:3px;font-size:12px;font-weight:600;padding:2px 7px;margin:6px 6px 0 0}
+.notes-close{float:right;background:none;border:1px solid var(--block);border-radius:4px;padding:4px 10px;cursor:pointer;min-height:36px}
+.legend{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+@media (max-width:1100px){body.notes-open .stage{margin-right:0}.notes{width:min(360px,92vw);box-shadow:-10px 0 30px rgba(0,0,0,.22)}}
+
+/* ---------- Sitio ---------- */
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.site-header{position:sticky;top:var(--tb);z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;gap:28px;height:80px}
+.logo{font-family:'Play';font-size:22px;text-decoration:none;color:var(--ink2);letter-spacing:.05em;white-space:nowrap;border:1px dashed var(--block);padding:6px 10px}
+.logo b{font-weight:700}.logo span{font-weight:400;letter-spacing:.02em}
+.mainnav{flex:1;height:100%}
+.mainnav>ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;height:100%}
+.nav-top{font:600 15px 'Work Sans',sans-serif;color:var(--ink2);background:none;border:0;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-bottom:3px solid transparent;height:100%}
+.nav-top:hover{background:var(--soft)}
+.nav-top.active{border-bottom-color:var(--acc)}
+.nav-top svg{transition:transform .15s}
+.dd{position:relative;height:100%}
+.dd.open .nav-top svg{transform:rotate(180deg)}
+.dd-menu{position:absolute;top:100%;left:0;min-width:270px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.12);list-style:none;margin:0;padding:8px;display:none}
+.dd.open .dd-menu,.dd:hover .dd-menu{display:block}
+.dd-menu a{display:block;padding:10px 12px;text-decoration:none;color:var(--ink2);border-radius:4px}
+.dd-menu a:hover{background:var(--soft)}
+.dd-menu a[aria-current="page"]{font-weight:600;text-decoration:underline;text-decoration-color:var(--acc)}
+.hdr-actions{display:flex;align-items:center;gap:14px}
+.lang{display:inline-flex;border:1px solid var(--block);border-radius:4px;overflow:hidden}
+.lang button{background:#fff;border:0;padding:0 10px;min-height:40px;min-width:44px;font:600 13px 'Work Sans';color:var(--mute);cursor:pointer}
+.lang button+button{border-left:1px solid var(--block)}
+.lang button[aria-pressed="true"]{color:var(--ink2);box-shadow:inset 0 -3px 0 var(--acc)}
+.burger{display:none;background:#fff;border:1px solid var(--block);border-radius:4px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer;color:var(--ink2)}
+.mnav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(0,0,0,.15);max-height:calc(100vh - 140px);overflow:auto;padding:8px 20px 24px}
+.mnav[hidden]{display:none}
+.mnav details{border-bottom:1px solid var(--line)}
+.mnav summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font:600 16px 'Work Sans';color:var(--ink2);padding:14px 0;min-height:48px}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav details[open] summary svg{transform:rotate(180deg)}
+.mnav ul{list-style:none;margin:0 0 12px;padding:0}
+.mnav ul a{display:block;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.mnav ul a[aria-current="page"]{font-weight:600;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--acc)}
+.mnav .m-top{display:block;padding:14px 0;font:600 16px 'Work Sans';color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+.mnav .m-foot{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
+
+.langbar{background:#FFF1DE;border-bottom:1px solid #F2C27E;color:#4A2C00;font-size:14px;padding:10px 0}
+
+/* Botones y enlaces */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px 'Work Sans',sans-serif;padding:12px 22px;border-radius:4px;text-decoration:none;cursor:pointer;border:2px solid transparent;min-height:48px;white-space:nowrap}
+.btn-primary{background:var(--acc);color:#1A1A1A;border-color:var(--acc)}
+.btn-primary:hover{background:#E68300;border-color:#E68300}
+.btn-ghost{border-color:var(--ink2);color:var(--ink2);background:#fff}
+.btn-ghost:hover{background:var(--soft)}
+.btn-light{border-color:#fff;color:#fff;background:transparent}
+.btn-light:hover{background:rgba(255,255,255,.12)}
+.btn-sm{padding:8px 14px;font-size:14px;min-height:44px}
+.link{font-weight:600;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;display:inline-flex;align-items:center;gap:6px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+
+/* Placeholders */
+.ph{position:relative;background-color:#D9D9D9;border:1px solid var(--block);display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:120px;
+background-image:linear-gradient(to top right,transparent calc(50% - 1px),#C4C4C4 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),#C4C4C4 50%,transparent calc(50% + 1px))}
+.ph-label{position:relative;background:#fff;color:var(--ink2);font-size:13px;padding:6px 10px;border-radius:3px;max-width:85%;text-align:center;line-height:1.35}
+.ph.dark{background-color:#5A5A5A;border-color:#4d4d4d;background-image:linear-gradient(to top right,transparent calc(50% - 1px),#666 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),#666 50%,transparent calc(50% + 1px))}
+.tbc{display:inline-block;font:600 11px 'Work Sans',sans-serif;letter-spacing:.03em;padding:1px 6px;border:1px dashed #7A7A7A;border-radius:3px;color:#3A3A3A;background:#fff;vertical-align:middle;margin-left:4px;white-space:nowrap;line-height:1.6}
+.on-dark .tbc{background:#fff}
+
+/* Secciones */
+.sec{padding:88px 0}
+.sec.soft{background:var(--soft)}
+.sec.tight{padding:56px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
+.sec-head p{max-width:640px;margin-top:10px}
+.eyebrow{font:600 13px 'Work Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.lead{font-size:19px;max-width:760px;margin-top:16px}
+.stack>*+*{margin-top:16px}
+.g{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.card{border:1px solid var(--line);background:#fff;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card .grow{flex:1}
+.meta{font-size:14px;color:var(--mute)}
+.badge{display:inline-block;align-self:flex-start;font:600 12px 'Work Sans',sans-serif;padding:3px 8px;border-radius:3px;background:#EAEAEA;color:var(--ink2)}
+.badge.new{background:#FFE3BF;color:#4A2C00}
+.stat .num{font:700 52px 'Play',sans-serif;color:var(--ink2);line-height:1}
+.stat .lbl{font-weight:600;color:var(--ink2)}
+.ico{width:56px;height:56px;border-radius:50%;background:#EDEDED;display:flex;align-items:center;justify-content:center;color:var(--ink2);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--block);border-radius:999px;padding:4px 12px;font-size:14px}
+
+/* Hero */
+.hero{position:relative;min-height:640px;display:flex;align-items:flex-end}
+.hero>.ph{position:absolute;inset:0;border:0;align-items:flex-start;justify-content:flex-end;padding:20px}
+.hero-in{position:relative;width:100%}
+.hero-content{padding:96px 0 88px;max-width:780px;color:#fff}
+.hero h1{color:#fff;font-size:60px}
+.hero .eyebrow{color:#EFEFEF}
+.hero-lead{font-size:20px;margin:20px 0 32px;color:#F2F2F2;max-width:640px}
+
+/* Cabecera de páginas internas */
+.phead{background:var(--soft);padding:36px 0 48px;border-bottom:1px solid var(--line)}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 22px;font-size:14px}
+.crumbs li+li::before{content:"/";margin-right:6px;color:#8A8A8A}
+.crumbs a{color:var(--ink)}
+.crumbs [aria-current]{font-weight:600;color:var(--ink2)}
+.subnav{border-bottom:1px solid var(--line);background:#fff}
+.subnav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+.subnav a{display:block;padding:15px 16px;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;color:var(--ink)}
+.subnav a:hover{color:var(--ink2);background:var(--soft)}
+.subnav a[aria-current="page"]{border-bottom-color:var(--acc);font-weight:600;color:var(--ink2)}
+
+/* Documentos */
+.feat{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;border:2px solid var(--ink2);border-radius:6px;padding:24px;background:#fff}
+.fileico{width:60px;height:76px;background:#EDEDED;border:1px solid var(--block);border-radius:3px;display:flex;align-items:flex-end;justify-content:center;font:700 12px 'Work Sans';padding-bottom:8px;color:var(--ink2);flex:none}
+.filters{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;padding:20px;background:var(--soft);border-radius:6px;margin:40px 0 16px}
+.field{display:flex;flex-direction:column;gap:6px}
+label,.flabel{font-weight:600;font-size:14px;color:var(--ink2)}
+select,input[type=text],input[type=email],input[type=search],textarea{font:inherit;padding:10px 12px;border:1px solid #858585;border-radius:4px;background:#fff;color:var(--ink2);min-height:46px}
+textarea{min-height:150px;resize:vertical}
+.result-count{font-size:14px;color:var(--mute);margin:8px 0 12px}
+.doc-table{width:100%;border-collapse:collapse;font-size:15px}
+.doc-table th{text-align:left;font:600 12px 'Work Sans';text-transform:uppercase;letter-spacing:.07em;color:var(--mute);padding:12px;border-bottom:2px solid var(--block)}
+.doc-table td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.doc-table td.name{font-weight:600;color:var(--ink2)}
+.doc-table td[data-label="Peso"],.doc-table td[data-label="Publicación"],.doc-table td[data-label="Tipo"]{white-space:nowrap}
+.doc-table td.act{text-align:right}
+.more-wrap{text-align:center;margin-top:28px}
+.doclist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.doclist li{display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.doclist .grow{flex:1}
+.doclist .t{font-weight:600;color:var(--ink2)}
+
+/* Noticias */
+.news{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.news .ph{aspect-ratio:16/10;border:0;border-bottom:1px solid var(--block);min-height:0}
+.news .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.news h3 a{text-decoration:none}
+.news h3 a:hover{text-decoration:underline;text-decoration-color:var(--acc)}
+.pager{display:flex;gap:8px;justify-content:center;margin-top:44px;flex-wrap:wrap}
+.pager button{min-width:44px;height:44px;border:1px solid var(--block);background:#fff;border-radius:4px;cursor:pointer;font-weight:600;color:var(--ink2)}
+.pager button[aria-current="page"]{border:2px solid var(--acc);background:#FFF6EA}
+.empty{padding:40px;text-align:center;border:1px dashed var(--block);border-radius:6px}
+
+/* Bloques varios */
+.band{background:#363636;color:#fff;padding:64px 0}
+.band h2{color:#fff}
+.band p{color:#EAEAEA}
+.band .link{color:#fff}
+.band-in{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.quote{font-family:'Play';font-weight:700;font-size:38px;line-height:1.2;color:var(--ink2);max-width:980px}
+.tl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;border-top:2px solid var(--block)}
+.tl li{padding-top:22px;position:relative}
+.tl li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--ink2);border:2px solid #fff}
+.tl .yr{font:700 28px 'Play';color:var(--ink2);display:block}
+.person{display:flex;flex-direction:column;gap:12px}
+.person .ph{aspect-ratio:4/5;min-height:0}
+.person .name{font-weight:600;font-size:18px;color:var(--ink2)}
+.prose h2{font-size:28px;margin:40px 0 14px}
+.prose h3{margin:28px 0 10px}
+.prose p+p{margin-top:14px}
+.prose ul{padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose blockquote{margin:28px 0;padding:20px 24px;background:var(--soft);border-radius:6px;font-size:19px;font-style:italic;color:var(--ink2)}
+.article{max-width:800px;margin:0 auto}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.legal{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:start}
+.legal aside{position:sticky;top:calc(var(--tb) + 100px);border:1px solid var(--line);border-radius:6px;padding:18px}
+.legal aside ol{margin:10px 0 0;padding-left:20px;font-size:14px}
+.legal aside li{margin-bottom:8px}
+.legal aside a{color:var(--ink)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form .full{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:#1A1A1A}
+.req{color:#8A3B00}
+.ok{border:2px solid var(--ink2);border-radius:6px;padding:28px;background:var(--soft)}
+dialog.bio{border:0;border-radius:8px;padding:0;max-width:720px;width:calc(100% - 32px);color:var(--ink)}
+dialog.bio::backdrop{background:rgba(0,0,0,.55)}
+.bio-in{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:28px}
+.bio-in .ph{aspect-ratio:4/5;min-height:0}
+.bio-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:1px solid var(--block);border-radius:4px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* Footer */
+.site-footer{background:#262626;color:#E2E2E2;padding:64px 0 28px;font-size:15px}
+.site-footer a{color:#fff;text-decoration:none}
+.site-footer a:hover{text-decoration:underline;text-decoration-color:var(--acc)}
+.ft-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
+.ft-grid h4{font:600 13px 'Work Sans';text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:14px}
+.ft-grid ul{list-style:none;padding:0;margin:0}
+.ft-grid li{margin-bottom:10px}
+.ft-logo{font-family:'Play';font-size:22px;color:#fff;letter-spacing:.05em;border:1px dashed #777;display:inline-block;padding:6px 10px;margin-bottom:18px}
+.ft-addr{font-style:normal;line-height:1.7;color:#D6D6D6}
+.ft-addr strong{color:#fff}
+.ft-bottom{border-top:1px solid #4A4A4A;margin-top:44px;padding-top:22px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;font-size:14px;color:#CFCFCF}
+.ft-bottom ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0}
+.site-footer .lang{border-color:#777}
+.site-footer .lang button{background:#262626;color:#CFCFCF}
+.site-footer .lang button+button{border-color:#777}
+.site-footer .lang button[aria-pressed="true"]{color:#fff}
+.den{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+
+/* Índice del wireframe */
+.idx{background:#fff;padding:56px 0 80px}
+.idx h1{font-size:44px}
+.idx-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 32px;font-size:14px;color:var(--mute)}
+.idx-legend{display:flex;flex-wrap:wrap;gap:12px 28px;padding:18px 20px;background:var(--soft);border-radius:6px;font-size:14px;margin-bottom:40px;align-items:center}
+.sw{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-3px;margin-right:6px}
+.sm-group h2{font-size:22px;margin-bottom:6px}
+.sm-group ol{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line)}
+.sm-group li{border-bottom:1px solid var(--line)}
+.sm-group li a{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;text-decoration:none;color:var(--ink2);font-weight:600}
+.sm-group li a:hover{background:var(--soft)}
+.sm-group code{font-size:12px;color:var(--mute);font-weight:400}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1C1C1C;color:#fff;padding:12px 18px;border-radius:6px;z-index:200;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+/* ---------- Adaptación móvil (por ancho del marco, 375 px) ---------- */
+@container site (max-width:900px){
+ .mainnav,.hdr-actions .lang,.hdr-actions .btn{display:none}
+ .burger{display:inline-flex}
+ .hdr{height:64px;justify-content:space-between}
+ .logo{font-size:18px}
+}
+@container site (max-width:760px){
+ .wrap{padding:0 20px}
+ h1{font-size:34px}h2{font-size:26px}
+ .hero{min-height:560px}.hero h1{font-size:34px}.hero-content{padding:72px 0 48px}.hero-lead{font-size:17px}
+ .ctas .btn{width:100%}
+ .sec{padding:56px 0}.sec.tight{padding:40px 0}
+ .sec-head{flex-direction:column;align-items:flex-start;margin-bottom:28px}
+ .g2,.g3,.split,.form{grid-template-columns:1fr}
+ .split{gap:32px}
+ .g4{grid-template-columns:1fr 1fr;gap:14px}
+ .stat .num{font-size:36px}
+ .lead{font-size:17px}
+ .quote{font-size:26px}
+ .tl{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--block);padding-left:22px;gap:18px}
+ .tl li{padding-top:0}.tl li::before{top:6px;left:-31px}
+ .feat{grid-template-columns:1fr;gap:14px}
+ .feat .btn{width:100%}
+ .filters{flex-direction:column;align-items:stretch}
+ .doc-table thead{display:none}
+ .doc-table,.doc-table tbody,.doc-table tr,.doc-table td{display:block;width:100%}
+ .doc-table tr{border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px}
+ .doc-table td{border:0;padding:3px 0;display:flex;gap:10px;font-size:14px}
+ .doc-table td::before{content:attr(data-label);font-weight:600;min-width:96px;color:var(--mute)}
+ .doc-table td.name{font-size:16px;margin-bottom:6px}
+ .doc-table td.name::before,.doc-table td.act::before{display:none}
+ .doc-table td.act{margin-top:10px}.doc-table td.act .btn{width:100%}
+ .doclist li{flex-wrap:wrap}
+ .doclist .btn{width:100%}
+ .legal{grid-template-columns:1fr;gap:28px}.legal aside{position:static}
+ .bio-in{grid-template-columns:1fr;padding:24px}.bio-in .ph{max-width:180px}
+ .ft-grid{grid-template-columns:1fr;gap:28px}
+ .band-in .btn{width:100%}
+ .person .ph{aspect-ratio:1/1}
+}
+</style>
+</head>
+<body class="notes-open">
+
+<div class="toolbar" role="region" aria-label="Controles del wireframe">
+  <a class="tb-title" href="#/">Guacolda Energía <small>· Wireframe navegable v1.1</small></a>
+  <span class="tb-select-wrap"><label class="sr" for="screen-select">Ir a pantalla</label><select id="screen-select"></select></span>
+  <span class="tb-spacer"></span>
+  <div class="seg" role="group" aria-label="Vista">
+    <button type="button" data-dev="desktop" aria-pressed="true">Desktop<span class="lbl-long"> 1440</span></button>
+    <button type="button" data-dev="mobile" aria-pressed="false">Móvil<span class="lbl-long"> 375</span></button>
+  </div>
+  <button type="button" class="tb-btn" id="notes-toggle" aria-pressed="true" aria-controls="notes">Notas UX</button>
+</div>
+
+<div class="stage">
+  <div class="frame" id="frame"></div>
+</div>
+
+<aside class="notes" id="notes" aria-label="Notas UX">
+  <button type="button" class="notes-close" data-close-notes>Ocultar</button>
+  <div id="notes-body"></div>
+  <div class="legend">
+    <p><span class="sw" style="background:#FB9105"></span>Naranjo = llamadas a la acción, enlaces y estados activos.</p>
+    <p style="margin-top:6px"><span class="tbc">[POR CONFIRMAR]</span> = texto o dato tentativo a validar con el cliente.</p>
+    <p style="margin-top:6px"><span class="cms-tag" style="margin:0">CMS</span> = contenido administrable en Payload CMS.</p>
+  </div>
+</aside>
+
+<dialog class="bio" id="bio" aria-labelledby="bio-name">
+  <div style="position:relative">
+    <button type="button" class="bio-close" data-close-bio aria-label="Cerrar biografía"></button>
+    <div class="bio-in" id="bio-body"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===================== Utilidades ===================== */
+const $ = (s, el = document) => el.querySelector(s);
+const TBC = '<span class="tbc">[POR CONFIRMAR]</span>';
+const P = {
+  chev:'<path d="M6 9l6 6 6-6"/>',
+  burger:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  ext:'<path d="M14 5h5v5M19 5l-8 8M10 5H5v14h14v-5"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+  leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l7-7"/>',
+  scale:'<path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8l-3 6h6zM19 8l-3 6h6z"/>',
+  people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/>',
+  pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/>',
+  chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>'
+};
+const svg = (n, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[n]}</svg>`;
+const ph = (label, cls = '', style = '') => `<div class="ph ${cls}" role="img" aria-label="${label.replace(/"/g,'')}" style="${style}"><span class="ph-label">${label}</span></div>`;
+const dlBtn = (d, sm = true) => `<button type="button" class="btn btn-primary ${sm ? 'btn-sm' : ''}" data-dl="${d.name}" aria-label="Descargar PDF: ${d.name} (${d.size})">${svg('dl', 18)} Descargar PDF</button>`;
+const EXT = 'https://etica.resguarda.com/guacoldaenergia/main_es.html'; // Canal de denuncias externo (Resguarda), tomado del sitio actual
+const denLink = (cls = 'den', txt) => `<a class="${cls}" href="${EXT}" target="_blank" rel="noopener noreferrer">${txt || L(UI.den)} ${svg('ext', 16)}<span class="sr"> (sitio externo, se abre en una pestaña nueva)</span></a>`;
+const toDate = s => { const [d, m, y] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+
+/* ===================== Estado ===================== */
+const S = { lang: 'es', mobile: false, notes: true, inv: { year: 'all', period: 'all', shown: 6 }, news: { q: '', year: 'all' }, first: true };
+const L = o => o[S.lang] || o.es;
+const UI = {
+  inicio: { es: 'Inicio', en: 'Home' }, contacto: { es: 'Contacto', en: 'Contact' },
+  den: { es: 'Canal de denuncias', en: 'Whistleblower channel' }, idioma: { es: 'Idioma', en: 'Language' },
+  menu: { es: 'Menú', en: 'Menu' }, legales: { es: 'Información legal', en: 'Legal' }
+};
+
+/* ===================== Mapa del sitio ===================== */
+const GROUPS = [
+  { id: 'nosotros', es: 'Nosotros', en: 'About us', items: [
+    { s: 'quienes-somos', es: 'Quiénes somos', en: 'Who we are' },
+    { s: 'nuestra-mirada', es: 'Nuestra mirada', en: 'Our vision' },
+    { s: 'directorio', es: 'Directorio', en: 'Board of Directors' },
+    { s: 'plana-ejecutiva', es: 'Plana Ejecutiva', en: 'Management team' },
+    { s: 'valores', es: 'Valores corporativos', en: 'Corporate values' }]},
+  { id: 'inversionistas', es: 'Inversionistas', en: 'Investors', items: [
+    { s: 'estados-financieros', es: 'Estados Financieros', en: 'Financial Statements' },
+    { s: 'earning-reports', es: 'Earning Reports', en: 'Earnings Reports' },
+    { s: 'memorias', es: 'Memorias', en: 'Annual Reports' },
+    { s: 'otros-documentos', es: 'Otros Documentos', en: 'Other Documents' }]},
+  { id: 'institucional', es: 'Institucional', en: 'Corporate', items: [
+    { s: 'medio-ambiente', es: 'Medio Ambiente', en: 'Environment' },
+    { s: 'prevencion-de-delitos', es: 'Prevención de Delitos', en: 'Crime Prevention' },
+    { s: 'comunicados', es: 'Comunicados', en: 'News' }]}
+];
+const LEGAL = {
+  'politica-de-privacidad': { t: 'Política de privacidad', secs: ['Responsable del tratamiento', 'Datos personales que recopilamos', 'Finalidades del tratamiento', 'Base legal', 'Plazo de conservación', 'Derechos de los titulares', 'Seguridad de la información', 'Cambios a esta política', 'Contacto'] },
+  'terminos-y-condiciones': { t: 'Términos y condiciones de uso', secs: ['Aceptación de los términos', 'Uso del sitio', 'Propiedad intelectual', 'Información financiera y documentos', 'Enlaces a sitios de terceros', 'Limitación de responsabilidad', 'Legislación aplicable', 'Contacto'] },
+  'politica-de-cookies': { t: 'Política de cookies', secs: ['Qué son las cookies', 'Cookies que utilizamos', 'Cookies de terceros', 'Cómo administrar las cookies', 'Cambios a esta política', 'Contacto'] }
+};
+const SCREENS = [
+  ['Inicio y contacto', [['/inicio', 'Portada'], ['/contacto', 'Formulario de contacto'], ['/legal/politica-de-privacidad', 'Páginas legales (plantilla)'], ['ext', 'Denuncias (enlace a sistema externo)']]],
+  ['Nosotros', GROUPS[0].items.map(i => ['/nosotros/' + i.s, i.es])],
+  ['Inversionistas', GROUPS[1].items.map(i => ['/inversionistas/' + i.s, i.es])],
+  ['Institucional', [['/institucional/medio-ambiente', 'Medio Ambiente'], ['/institucional/prevencion-de-delitos', 'Prevención de Delitos'], ['/institucional/comunicados', 'Comunicados (listado)'], ['/institucional/comunicados/rol-social-y-compromiso-con-la-region', 'Ficha de comunicado']]]
+];
+
+/* ===================== Datos de ejemplo (CMS) ===================== */
+/* Documentos: títulos y períodos tomados del sitio actual (dic. 2026). Fechas de publicación y pesos: ilustrativos [POR CONFIRMAR]. */
+const Q = [
+  { p: '4Q', kind: 'Anual', pub: y => `27-03-${y + 1}` },
+  { p: '3Q', kind: 'Trimestral', pub: y => `28-11-${y}` },
+  { p: '2Q', kind: 'Trimestral', pub: y => `29-08-${y}` },
+  { p: '1Q', kind: 'Trimestral', pub: y => `30-05-${y}` }
+];
+const size = (a, b, base) => (base + ((a * 7 + b * 3) % 13) / 10).toFixed(1).replace('.', ',') + ' MB';
+function quarterly(tipo, label, from, to, lastQ, base) {
+  const out = [];
+  for (let y = to; y >= from; y--) Q.forEach((q, i) => {
+    if (y === to && Q.findIndex(x => x.p === q.p) < Q.findIndex(x => x.p === lastQ)) return;
+    out.push({ name: `${label} ${q.p} - ${y}`, tipo, periodo: `${q.p} ${y}`, kind: q.kind, year: y, pub: q.pub(y), size: size(y, i, base) });
+  });
+  return out;
+}
+const OWNER = 'Guacolda Energía SpA, a partir de julio de 2021, pertenece en un 100% a Capital Advisors, a través de El Águila Energy II SpA.';
+const MONTHS = { January: '01', February: '02', March: '03', April: '04', May: '05', June: '06', July: '07', August: '08', September: '09', October: '10', November: '11', December: '12' };
+const INV = {
+  'estados-financieros': { t: 'Estados Financieros', tipo: 'Estados Financieros',
+    intro: 'Estados financieros trimestrales y anuales de Guacolda Energía SpA.',
+    docs: quarterly('Estados Financieros', 'Estado Financiero', 2022, 2026, '3Q', 1.6) },
+  'earning-reports': { t: 'Earning Reports', tipo: 'Earning Report',
+    intro: 'Reportes de resultados de cada trimestre.',
+    docs: quarterly('Earning Report', 'Earning Report', 2021, 2024, '4Q', 0.8) },
+  'memorias': { t: 'Memorias', tipo: 'Memoria',
+    intro: 'Memorias anuales con la gestión, el gobierno corporativo y el desempeño de cada ejercicio.',
+    docs: [2025, 2024, 2023].map((y, i) => ({ name: `Memoria ${y}`, tipo: 'Memoria', periodo: `Anual ${y}`, kind: 'Anual', year: y, pub: `30-04-${y + 1}`, size: size(y, i, 6) })) },
+  'otros-documentos': { t: 'Otros Documentos', tipo: 'Varios',
+    intro: 'Otros documentos de interés para inversionistas: ofertas de compra e intercambio de bonos y sus comunicados (en inglés).',
+    docs: [
+      ['Expiration and Tender Results for its Tender Offer', 'August 2023', 25],
+      ['Expiration and Results for its Exchange Offer', 'August 2023', 25],
+      ['Tender Offer Press Release / Waiver of Exchange Condition and Grant of Withdrawal Rights', 'August 2023', 18],
+      ['Exchange Offer Press Release / Waiver of Minimum Tender Condition and Grant of Withdrawal Rights', 'August 2023', 18],
+      ['Tender Offer Press Release / Early Tender Extension', 'August 2023', 8],
+      ['Exchange Offer Press Release / Early Tender Extension', 'August 2023', 8],
+      ['Tender Offer Press Release', 'July 2023', 24],
+      ['Exchange Offer Press Release', 'July 2023', 24],
+      ['Offer to Purchase and Consent Solicitation', 'July 2023', 24],
+      ['Press Release / Expiration and Tender Results for its Tender Offer', 'April 2023', 20],
+      ['Press Release / Expiration of Amended Early Tender Time', 'April 2023', 6],
+      ['Press Release / Early Tender', 'March 2023', 28],
+      ['Offer to Purchase', 'March 2023', 14],
+      ['Press Release', 'March 2023', 14]
+    ].map(([name, mY, day], i) => { const [m, y] = mY.split(' '); return { name: `${name} (${mY})`, tipo: /Offer to Purchase/.test(name) && !/Press/.test(name) ? 'Oferta' : 'Press release', periodo: 'Puntual', kind: 'Puntual', year: +y, pub: `${String(day).padStart(2, '0')}-${MONTHS[m]}-${y}`, size: size(+y, i, 0.2) }; }) }
+};
+Object.values(INV).forEach(d => d.docs.sort((a, b) => toDate(b.pub) - toDate(a.pub)));
+
+/* Los 3 primeros son los comunicados reales del sitio actual (fechas [POR CONFIRMAR]); el resto es contenido de ejemplo para mostrar el listado con volumen. */
+const NEWS = [
+  { slug: 'rol-social-y-compromiso-con-la-region', real: true, d: '10-11-2026', cat: 'Comunidad', t: 'Rol social y compromiso con la región', x: 'Guacolda Energía desempeña un rol social muy relevante, con 200 trabajadores de planta y más de 700 contratistas. Es una de las principales fuentes laborales en la provincia de Huasco.', img: 'Foto: comunidad local, tono cálido',
+    body: `<p>Guacolda Energía desempeña un rol social muy relevante, con 200 trabajadores de planta y más de 700 contratistas. Es una de las principales fuentes laborales en la provincia de Huasco y el motor económico de más de 3.000 personas.</p>
+      <p>Al igual que las autoridades sectoriales, la empresa considera que un pilar fundamental de una transición energética justa y responsable es el cuidado de las fuentes de empleo y de la actividad económica en las zonas denominadas de «transición energética».</p>
+      <h2>Programa para la Recuperación Ambiental y Social</h2>
+      <p>Como parte del Consejo para la Recuperación Ambiental y Social de Huasco (CRAS), Guacolda ha trabajado activamente en el cumplimiento de las medidas del Programa para la Recuperación Ambiental y Social (PRAS), potenciando el desarrollo económico local, la educación, el patrimonio y la salud.</p>
+      <ul><li>Construcción del primer centro de diálisis para Huasco, en alianza con el Servicio de Salud de Atacama y la Municipalidad de Huasco.</li><li>Apoyo a agricultores, emprendedores y pescadores artesanales.</li><li>Financiamiento de proyectos educativos, de salud y deportivos.</li></ul>` },
+  { slug: 'proyecto-de-co-combustion-de-amoniaco-verde', real: true, d: '20-10-2026', cat: 'Proyectos', t: 'Proyecto de co-combustión de amoníaco verde', x: 'El proyecto forma parte de la Acción 53 del Plan de Acción Hidrógeno Verde 2023-2030 impulsado por el gobierno de Chile, que busca analizar e implementar alternativas de reconversión.', img: 'Foto: instalación toma nocturna' },
+  { slug: 'generacion-y-venta-de-electricidad', real: true, d: '15-09-2026', cat: 'Empresa', t: 'Generación y venta de electricidad', x: 'Más de 30 años de presencia en el sector eléctrico, abasteciendo a clientes regulados y libres, minero-industriales y comerciales, a lo largo de todo Chile.', img: 'Foto: dron de la planta' },
+  { slug: 'pescadores-caletas', d: '14-11-2025', cat: 'Comunidad', t: 'Pescadores artesanales de Huasco concluyen programa de fortalecimiento de caletas', x: 'Más de 60 pescadores participaron en talleres de gestión, seguridad en el mar y comercialización. [cifra POR CONFIRMAR]', img: 'Foto: comunidad local, tono cálido (caleta)' },
+  { slug: 'laboratorios-escuelas', d: '22-10-2025', cat: 'Educación', t: 'Escuelas de Huasco reciben laboratorios de ciencias con apoyo de Guacolda', x: 'La iniciativa busca acercar la ciencia y la tecnología a estudiantes de enseñanza básica y media de la comuna.', img: 'Foto: comunidad local, tono cálido (escuela)' },
+  { slug: 'riego-agricultores', d: '18-09-2025', cat: 'Comunidad', t: 'Agricultores del valle del Huasco inician temporada con programa de riego tecnificado', x: 'El programa apoya a pequeños productores con asesoría técnica y equipamiento para un uso eficiente del agua.', img: 'Foto: comunidad local, tono cálido (agricultores)' },
+  { slug: 'seguridad-horas', d: '02-09-2025', cat: 'Seguridad', t: 'Colaboradores de Guacolda superan un nuevo hito de horas trabajadas sin accidentes', x: 'El logro refleja el valor «Seguridad primero» y el trabajo conjunto con empresas contratistas. [hito POR CONFIRMAR]', img: 'Foto: colaboradores en terreno con EPP' },
+  { slug: 'fondo-emprendedores', d: '05-06-2025', cat: 'Comunidad', t: 'Fondo concursable para emprendedores de Huasco abre su convocatoria 2025', x: 'Emprendedores y microempresas de la comuna podrán postular a financiamiento y mentorías hasta el 30 de junio.', img: 'Foto: comunidad local, tono cálido (emprendedora)' },
+  { slug: 'campeonato-deportivo', d: '21-11-2024', cat: 'Deporte', t: 'Campeonato deportivo comunal reúne a más de 300 niños y niñas', x: 'La actividad, organizada junto al municipio, promueve la vida sana y el encuentro entre familias de Huasco. [cifra POR CONFIRMAR]', img: 'Foto: comunidad local, tono cálido (deporte)' },
+  { slug: 'operativo-salud', d: '09-08-2024', cat: 'Salud', t: 'Operativo de salud preventiva llega a localidades rurales de la comuna de Huasco', x: 'Especialistas atendieron a vecinos en controles preventivos, oftalmología y salud dental.', img: 'Foto: comunidad local, tono cálido (salud)' }
+].sort((a, b) => toDate(b.d) - toDate(a.d));
+
+/* Nombre, cargo y formación tomados del sitio actual */
+const BOARD = [
+  ['Presidente', 'Jorge Rodríguez', 'Ingeniero Comercial, Universidad de Chile'],
+  ['Vicepresidente', 'Fernán Gazmuri', 'Ingeniero Comercial, Pontificia Universidad Católica de Chile'],
+  ['Director', 'Ignacio Ossa', 'Ingeniero Comercial, Universidad de los Andes'],
+  ['Director', 'Juan Alberto Fernández', 'Ingeniero Eléctrico, Universidad de Chile'],
+  ['Director', 'Alejandro Ferreiro', 'Abogado, Universidad de Chile']
+];
+const EXEC = [
+  ['Gerente General', 'Marco Arróspide'], ['Gerente Comercial', 'Fabiola Montecinos'], ['Gerente de Operaciones', 'René Opazo'],
+  ['Gerente de Desarrollo', 'Aníbal Ramos'], ['Gerente de Medio Ambiente', 'Camilo Quiroga'], ['Gerente de Administración y Finanzas', 'Claudia Garrido'],
+  ['Contralor', 'Jasna Petric'], ['Fiscal y Oficial de Cumplimiento', 'Ingeborg Rutherford']
+];
+
+/* Textos de los valores resumidos del sitio actual */
+const VALUES = [
+  { i: 'shield', t: 'Seguridad primero', d: 'La seguridad está en el centro de nuestro actuar. Identificamos permanentemente los riesgos para colaboradores, contratistas, clientes, socios y comunidades.' },
+  { i: 'leaf', t: 'Altos estándares ambientales', d: 'Nuestra gestión se enfoca en el cabal cumplimiento de la legislación vigente y de los compromisos ambientales adquiridos.' },
+  { i: 'scale', t: 'Actuar con integridad', d: 'Evitamos conflictos de interés. Nuestras decisiones se rigen por el juicio, la objetividad y la lealtad hacia la compañía y las partes interesadas.' },
+  { i: 'people', t: 'Compromiso con nuestra comunidad', d: 'Apoyamos prácticas comerciales sostenibles en las comunidades donde operamos y promovemos prácticas que reduzcan la carga ambiental de nuestras actividades.' }
+];
+
+/* ===================== Notas UX ===================== */
+const NOTES = {
+  index: { t: 'Índice del wireframe', n: [
+    'Punto de partida para la revisión: mapa del sitio con las 17 secciones actuales, sin agregar secciones nuevas.',
+    'Cada enlace abre la pantalla correspondiente; también se puede saltar entre pantallas con el selector de la barra superior.',
+    'La barra negra superior y este panel son herramientas de revisión, no forman parte del sitio.',
+    'Usa «Desktop / Móvil» para ver cada pantalla a 1440 px y a 375 px.'], cms: [] },
+  inicio: { t: 'Portada', n: [
+    'Jerarquía pensada para hablar primero a inversionistas y autoridades (hero institucional, cifras y documentos) y en la segunda mitad mostrar el lado humano (comunidad y valores). Orden [POR CONFIRMAR] con el briefing.',
+    'Hero con dos CTA de distinto peso: «Conoce Guacolda» (primario, público amplio) e «Inversionistas» (secundario). Si el público principal es inversionista, se invierte el peso.',
+    'Cifras en tarjetas: dan escala y trayectoria en segundos y generan confianza antes de pedir un clic. Datos del sitio actual: +30 años (el brief decía 25), 5 unidades, +200 trabajadores de planta y +700 contratistas.',
+    'Accesos a Inversionistas: se alimentan solos con el último documento publicado de cada tipo; nadie los edita a mano en la portada.',
+    'Últimos 3 comunicados automáticos por fecha, con «Ver todos» hacia el listado.',
+    'Cierre con franja de contacto: salida clara para prensa, comunidad y proveedores. El canal de denuncias queda al alcance sin competir con el CTA principal.',
+    'Menú: el grupo «Inicio y contacto» se reparte entre el logo/Inicio, el botón Contacto del header y el footer (legales y Denuncias), para no tener un desplegable que mezcle portada y formularios.'],
+    cms: ['Hero (imagen, titular, bajada, CTA)', 'Cifras clave', 'Documentos de inversionistas (automático)', 'Comunicados (automático)', 'Bloque Medio Ambiente y Comunidad', 'Valores'] },
+  'quienes-somos': { t: 'Quiénes somos', n: [
+    'Responde en orden las preguntas de quien llega sin contexto: qué hace la empresa, para qué existe, de dónde viene y dónde está.',
+    'Propósito y misión en tarjetas paralelas para leerlas como una sola idea.',
+    'Historia en línea de tiempo horizontal en desktop y vertical en móvil; los hitos son texto editable.',
+    'Ubicación con las dos direcciones visibles en texto (no solo en el mapa), útil para autoridades y prensa.',
+    'Subnavegación de la sección bajo el título para recorrer Nosotros sin volver al menú.'],
+    cms: ['Textos institucionales', 'Hitos de la historia', 'Imágenes'] },
+  'nuestra-mirada': { t: 'Nuestra mirada', n: [
+    'Página de lectura: una frase destacada abre el texto y fija la idea central antes del desarrollo.',
+    'Texto a dos columnas en desktop para que no sea una línea demasiado larga; una sola columna en móvil.',
+    'Tres pilares (tecnología, ambiente, comunidad) conectan con el propósito de la portada.'],
+    cms: ['Texto institucional', 'Frase destacada', 'Pilares', 'Imagen'] },
+  directorio: { t: 'Directorio', n: [
+    'Grilla de tarjetas homogénea (foto, nombre, cargo): se escanea rápido y escala si cambia el número de integrantes.',
+    'La biografía se abre en un modal accesible (foco atrapado, cierre con Esc) para no alargar la página.',
+    'Orden de las tarjetas definido desde el CMS (campo «orden»), no alfabético.',
+    'Fotos con el mismo encuadre: retrato mirando a cámara, fondo neutro.'],
+    cms: ['Directorio: foto, nombre, cargo, biografía, orden'] },
+  'plana-ejecutiva': { t: 'Plana Ejecutiva', n: [
+    'Misma plantilla que Directorio para mantener consistencia y simplificar la carga en el CMS.',
+    'El Gerente General va primero; el resto según el organigrama.'],
+    cms: ['Plana Ejecutiva: foto, nombre, cargo, biografía, orden'] },
+  valores: { t: 'Valores corporativos', n: [
+    'Los cuatro valores con ícono, nombre y descripción breve; mismo componente que en la portada, en versión ampliada.',
+    '«Seguridad primero» va primero por coherencia con la cultura de una central térmica.',
+    'Se cierra con la descarga del Código de Ética para conectar valores con conducta.'],
+    cms: ['Valores (ícono, título, descripción)', 'Código de Ética (PDF)'] },
+  inv: { t: 'Inversionistas (plantilla común)', n: [
+    'Las 4 secciones comparten plantilla: intro, documento más reciente destacado, filtros, listado y «Cargar más».',
+    'El documento más reciente se destaca arriba porque es el que más se busca; se calcula por fecha de publicación.',
+    'Filtros por año y período (trimestral/anual) con resultados en vivo y contador accesible (aria-live).',
+    'En desktop, tabla con nombre, tipo, período, fecha y peso; en móvil cada fila pasa a ser una tarjeta.',
+    'Botón «Descargar PDF» con el nombre del documento en su etiqueta accesible; el peso se muestra antes de descargar.',
+    'Pestañas de sección para saltar entre Estados Financieros, Earning Reports, Memorias y Otros.'],
+    cms: ['Documentos: nombre, tipo, año, período, fecha de publicación, PDF', 'Texto introductorio'] },
+  'medio-ambiente': { t: 'Medio Ambiente', n: [
+    'Abre con el compromiso (texto e imagen), luego compromisos concretos e indicadores: primero lo que se promete y después la evidencia.',
+    'Indicadores como marcadores [N°] hasta tener datos reales del cliente; no se inventan cifras.',
+    'Galería en grilla de 3 columnas; en el sitio final se abre en un visor.',
+    'Documentos descargables al final, con el mismo componente de lista que el resto del sitio.'],
+    cms: ['Textos', 'Compromisos', 'Indicadores', 'Galería', 'Documentos (PDF)'] },
+  'prevencion-de-delitos': { t: 'Prevención de Delitos', n: [
+    'Explica el Modelo de Prevención de Delitos en lenguaje simple antes de la normativa.',
+    'El canal de denuncias externo es el CTA principal: se repite en una franja destacada y siempre indica que se abre en una pestaña nueva.',
+    'Se refuerza la confidencialidad y la no represalia junto al botón, porque es la principal barrera para denunciar.',
+    'Canal externo: Resguarda (URL tomada del sitio actual). Los 10 documentos son los publicados hoy; el sitio repite la política de donaciones con dos nombres y aquí quedó una sola.'],
+    cms: ['Texto del modelo', 'Documentos (PDF)', 'URL del canal de denuncias'] },
+  comunicados: { t: 'Comunicados (listado)', n: [
+    'El sitio actual tiene solo 3 comunicados (rol social, amoníaco verde, generación); el resto está marcado [EJEMPLO] para mostrar el listado con volumen.',
+    'Buscador y filtro por año arriba del listado; los resultados se actualizan al escribir.',
+    'Tarjetas iguales a las de la portada (imagen, fecha, título, extracto) para que el usuario las reconozca.',
+    'Título como único enlace de la tarjeta: evita enlaces duplicados para lectores de pantalla.',
+    'Paginación numerada (permite volver a una página concreta); alternativa: «Cargar más».'],
+    cms: ['Comunicados: título, fecha, categoría, imagen, extracto, cuerpo, adjuntos'] },
+  ficha: { t: 'Ficha de comunicado', n: [
+    'Ancho de lectura limitado (~70 caracteres por línea) para textos largos.',
+    'Fecha y categoría antes del título para dar contexto inmediato a la prensa.',
+    'Adjuntos PDF al final del cuerpo, antes de compartir.',
+    'Botones de compartir con texto (LinkedIn, X, WhatsApp, copiar enlace), sin depender solo de íconos.',
+    '«Comunicados relacionados» por categoría para mantener la navegación.'],
+    cms: ['Cuerpo con formato (texto enriquecido)', 'Imagen principal', 'Adjuntos', 'Relacionados (automático por categoría)'] },
+  contacto: { t: 'Contacto', n: [
+    'Formulario corto: solo los campos necesarios para derivar la consulta. «Empresa» es opcional.',
+    'El desplegable «Motivo» permite enviar cada consulta a su área (inversionistas, prensa, comunidad, proveedores, trabajo).',
+    'Etiquetas visibles sobre cada campo, campos obligatorios marcados y mensaje de confirmación accesible.',
+    'Las denuncias no van por este formulario: se explica y se enlaza al canal externo.',
+    'Direcciones en texto + mapa como apoyo.'],
+    cms: ['Motivos del desplegable y correo de destino', 'Direcciones y datos de contacto'] },
+  legal: { t: 'Páginas legales', n: [
+    'Plantilla única para privacidad, términos y cookies.',
+    'Índice lateral fijo en desktop para saltar entre secciones; en móvil queda arriba del texto.',
+    'Fecha de última actualización visible bajo el título.',
+    'Textos legales [POR CONFIRMAR] por el área legal del cliente.'],
+    cms: ['Textos legales (texto enriquecido)', 'Fecha de actualización'] }
+};
+
+/* ===================== Componentes globales ===================== */
+function header(group, slug) {
+  const groupsHtml = GROUPS.map(g => `
+    <li class="dd" data-group="${g.id}">
+      <button type="button" class="nav-top ${group === g.id ? 'active' : ''}" aria-expanded="false" aria-controls="dd-${g.id}" data-dd="${g.id}">${L(g)} ${svg('chev', 16)}</button>
+      <ul class="dd-menu" id="dd-${g.id}">${g.items.map(i => `<li><a href="#/${g.id}/${i.s}" ${group === g.id && slug === i.s ? 'aria-current="page"' : ''}>${L(i)}</a></li>`).join('')}</ul>
+    </li>`).join('');
+  const mobileHtml = GROUPS.map(g => `
+    <details ${group === g.id ? 'open' : ''}><summary>${L(g)} ${svg('chev', 18)}</summary>
+      <ul>${g.items.map(i => `<li><a href="#/${g.id}/${i.s}" ${group === g.id && slug === i.s ? 'aria-current="page"' : ''}>${L(i)}</a></li>`).join('')}</ul>
+    </details>`).join('');
+  const lang = `<div class="lang" role="group" aria-label="${L(UI.idioma)}"><button type="button" data-lang="es" aria-pressed="${S.lang === 'es'}" lang="es">ES</button><button type="button" data-lang="en" aria-pressed="${S.lang === 'en'}" lang="en">EN</button></div>`;
+  return `
+  <a class="skip" href="#/" data-focus="main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap hdr">
+      <a class="logo" href="#/inicio" aria-label="Guacolda energía, ir a la portada"><b>GUACOLDA</b> <span>energía</span></a>
+      <nav class="mainnav" aria-label="Principal"><ul>
+        <li><a class="nav-top ${group === 'inicio' ? 'active' : ''}" href="#/inicio" ${group === 'inicio' ? 'aria-current="page"' : ''}>${L(UI.inicio)}</a></li>
+        ${groupsHtml}
+      </ul></nav>
+      <div class="hdr-actions">
+        ${lang}
+        <a class="btn btn-primary btn-sm" href="#/contacto" ${group === 'contacto' ? 'aria-current="page"' : ''}>${L(UI.contacto)}</a>
+        <button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú">${svg('burger', 22)}</button>
+      </div>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Menú móvil" hidden>
+      <a class="m-top" href="#/inicio">${L(UI.inicio)}</a>
+      ${mobileHtml}
+      <div class="m-foot">${lang}<a class="btn btn-primary btn-sm" href="#/contacto">${L(UI.contacto)}</a></div>
+    </nav>
+  </header>`;
+}
+
+function footer() {
+  return `
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="ft-grid">
+        <div>
+          <div class="ft-logo" aria-label="Guacolda energía"><b>GUACOLDA</b> energía</div>
+          <address class="ft-addr">
+            <strong>Oficinas corporativas</strong><br>Apoquindo 3472, Of. 701, Las Condes, Santiago<br><br>
+            <strong>Central Guacolda</strong><br>Isla Guacolda N°100, Huasco, Región de Atacama
+          </address>
+        </div>
+        ${GROUPS.map(g => `<div><h4>${L(g)}</h4><ul>${g.items.map(i => `<li><a href="#/${g.id}/${i.s}">${L(i)}</a></li>`).join('')}</ul></div>`).join('')}
+      </div>
+      <div class="ft-bottom">
+        <ul aria-label="${L(UI.legales)}">
+          <li><a href="#/contacto">${L(UI.contacto)}</a></li>
+          ${Object.entries(LEGAL).map(([k, v]) => `<li><a href="#/legal/${k}">${v.t}</a></li>`).join('')}
+          <li>${denLink()}</li>
+        </ul>
+        <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+          <div class="lang" role="group" aria-label="${L(UI.idioma)}"><button type="button" data-lang="es" aria-pressed="${S.lang === 'es'}">ES</button><button type="button" data-lang="en" aria-pressed="${S.lang === 'en'}">EN</button></div>
+          <span>© 2026 Guacolda Energía SpA</span>
+        </div>
+      </div>
+    </div>
+  </footer>`;
+}
+
+function pageHead(title, crumbs, intro = '', eyebrow = '') {
+  const items = [['Inicio', '#/inicio'], ...crumbs];
+  return `
+  <section class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Ruta de navegación"><ol>
+      ${items.map(([l, h], i) => i === items.length - 1 ? `<li><span aria-current="page">${l}</span></li>` : `<li>${h ? `<a href="${h}">${l}</a>` : l}</li>`).join('')}
+    </ol></nav>
+    ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
+    <h1 id="page-title" tabindex="-1">${title}</h1>
+    ${intro ? `<p class="lead">${intro}</p>` : ''}
+  </div></section>`;
+}
+
+function subnav(gid, cur) {
+  const g = GROUPS.find(x => x.id === gid);
+  return `<nav class="subnav" aria-label="Secciones de ${g.es}"><div class="wrap"><ul>${g.items.map(i => `<li><a href="#/${gid}/${i.s}" ${i.s === cur ? 'aria-current="page"' : ''}>${L(i)}</a></li>`).join('')}</ul></div></nav>`;
+}
+
+const newsCard = (n, h = 'h3') => `
+  <article class="news">
+    ${ph('Foto: ' + n.img.replace(/^Foto: /, ''))}
+    <div class="body">
+      <p class="meta"><time datetime="${n.d.split('-').reverse().join('-')}">${n.d}</time> · ${n.cat} ${n.real ? '' : '<span class="tbc">[EJEMPLO]</span>'}</p>
+      <${h}><a href="#/institucional/comunicados/${n.slug}">${n.t}</a></${h}>
+      <p>${n.x.replace('[cifra POR CONFIRMAR]', TBC).replace('[hito POR CONFIRMAR]', TBC)}</p>
+    </div>
+  </article>`;
+
+const valueTiles = (big = false) => VALUES.map(v => `
+  <article class="card">
+    <div class="ico">${svg(v.i, 26)}</div>
+    <h3>${v.t}</h3>
+    <p class="${big ? '' : 'meta'}">${v.d}</p>
+  </article>`).join('');
+
+const contactBand = () => `
+  <section class="band" aria-labelledby="h-band"><div class="wrap band-in">
+    <div style="max-width:640px">
+      <h2 id="h-band">¿Necesitas comunicarte con Guacolda?</h2>
+      <p style="margin-top:12px">Inversionistas, prensa, autoridades, proveedores y vecinos: escríbenos y derivaremos tu consulta al área correspondiente.</p>
+    </div>
+    <div class="ctas" style="align-items:center"><a class="btn btn-primary" href="#/contacto">Contáctanos</a>${denLink('link')}</div>
+  </div></section>`;
+
+/* ===================== Páginas ===================== */
+function pIndex(msg = '') {
+  return { bare: true, title: 'Índice del wireframe', notes: 'index', body: `
+  <main id="main" class="idx"><div class="wrap">
+    ${msg ? `<p class="langbar" style="padding:10px 14px;border-radius:4px;margin-bottom:20px">${msg}</p>` : ''}
+    <p class="eyebrow">Delta Digital · Rediseño guacoldaenergia.cl</p>
+    <h1 id="page-title" tabindex="-1">Wireframe navegable — Sitio corporativo Guacolda Energía</h1>
+    <div class="idx-meta"><span>Fidelidad media · escala de grises</span><span>Next.js + Payload CMS</span><span>Bilingüe ES / EN</span><span>Versión 1.1 · 11-12-2026 · datos del sitio actual incorporados</span></div>
+    <div class="idx-legend">
+      <span><span class="sw" style="background:#FB9105"></span>Acento naranjo: CTA, enlaces y estados activos</span>
+      <span>${TBC} Contenido tentativo a validar</span>
+      <span><span class="cms-tag" style="margin:0">CMS</span> Administrable (ver panel «Notas UX»)</span>
+      <span>Rectángulos grises = fotografía según manual de marca</span>
+    </div>
+    <h2 style="font-size:26px;margin-bottom:24px">Mapa del sitio · 17 secciones</h2>
+    <div class="g g4">
+      ${SCREENS.map(([gname, items], gi) => `
+      <section class="sm-group" aria-labelledby="sm-${gi}">
+        <h2 id="sm-${gi}">${gi + 1}. ${gname}</h2>
+        <p class="meta">${items.length} secciones</p>
+        <ol>${items.map(([r, l]) => r === 'ext'
+          ? `<li><a href="${EXT}" target="_blank" rel="noopener noreferrer"><span>${l}</span><code>externo ↗</code></a></li>`
+          : `<li><a href="#${r}"><span>${l}</span><code>#${r}</code></a></li>`).join('')}</ol>
+      </section>`).join('')}
+    </div>
+    <div class="ctas" style="margin-top:44px"><a class="btn btn-primary" href="#/inicio">Comenzar por la Portada</a></div>
+  </div></main>` };
+}
+
+function pHome() {
+  const ef = INV['estados-financieros'].docs[0], er = INV['earning-reports'].docs[0], me = INV['memorias'].docs[0];
+  const docCard = (lbl, d, href) => `
+    <article class="card">
+      <span class="badge">${lbl}</span>
+      <h3>${d.name}</h3>
+      <p class="meta">Publicado el ${d.pub} · PDF, ${d.size}</p>
+      <div class="grow"></div>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${dlBtn(d)}<a class="link" href="${href}">Ver todos</a></div>
+    </article>`;
+  return { title: 'Portada', notes: 'inicio', group: 'inicio', body: `
+  <section class="hero" aria-labelledby="page-title">
+    ${ph('Foto: instalación toma nocturna (alternativa: dron de la planta)', 'dark')}
+    <div class="wrap hero-in"><div class="hero-content">
+      <p class="eyebrow">Generación eléctrica desde Huasco, Región de Atacama</p>
+      <h1 id="page-title" tabindex="-1">Impulsar el desarrollo a través de la tecnología y el compromiso ambiental</h1>
+      <p class="hero-lead">Más de 30 años abasteciendo de energía segura, confiable, flexible y competitiva a clientes regulados, minero-industriales y comerciales en todo Chile.</p>
+      <div class="ctas"><a class="btn btn-primary" href="#/nosotros/quienes-somos">Conoce Guacolda</a><a class="btn btn-light" href="#/inversionistas/estados-financieros">Inversionistas</a></div>
+    </div></div>
+  </section>
+
+  <section class="sec tight" aria-labelledby="h-cifras"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Guacolda en cifras</p><h2 id="h-cifras">Trayectoria y presencia en Huasco</h2></div></div>
+    <div class="g g4">
+      <div class="card stat"><span class="num">+30</span><span class="lbl">años en el sector eléctrico</span><span class="meta">Generación y venta de electricidad</span></div>
+      <div class="card stat"><span class="num">5</span><span class="lbl">unidades generadoras</span><span class="meta">Central termoeléctrica Guacolda, en Huasco</span></div>
+      <div class="card stat"><span class="num">+200</span><span class="lbl">trabajadores de planta</span><span class="meta">El sitio actual dice 200, 210 o 220 según la página ${TBC}</span></div>
+      <div class="card stat"><span class="num">+700</span><span class="lbl">contratistas</span><span class="meta">Motor económico de más de 3.000 personas en la provincia de Huasco</span></div>
+    </div>
+  </div></section>
+
+  <section class="sec soft" aria-labelledby="h-inv"><div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Inversionistas</p><h2 id="h-inv">Información financiera más reciente</h2><p>Accede directamente a los últimos documentos publicados.</p></div>
+      <a class="btn btn-ghost" href="#/inversionistas/estados-financieros">Ir a Inversionistas ${svg('arrow', 18)}</a>
+    </div>
+    <div class="g g3">
+      ${docCard('Estados Financieros', ef, '#/inversionistas/estados-financieros')}
+      ${docCard('Earning Report', er, '#/inversionistas/earning-reports')}
+      ${docCard('Memoria', me, '#/inversionistas/memorias')}
+    </div>
+  </div></section>
+
+  <section class="sec" aria-labelledby="h-news"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Comunicados</p><h2 id="h-news">Últimas noticias</h2></div><a class="btn btn-ghost" href="#/institucional/comunicados">Ver todos los comunicados</a></div>
+    <div class="g g3">${NEWS.slice(0, 3).map(n => newsCard(n)).join('')}</div>
+  </div></section>
+
+  <section class="sec soft" aria-labelledby="h-amb"><div class="wrap split">
+    ${ph('Foto: comunidad local, tono cálido', '', 'aspect-ratio:4/3')}
+    <div class="stack">
+      <p class="eyebrow">Medio ambiente y comunidad</p>
+      <h2 id="h-amb">Crecemos junto a Huasco</h2>
+      <p>Nuestras cinco unidades cuentan con tecnología avanzada para el control de emisiones. Como parte del Consejo para la Recuperación Ambiental y Social de Huasco (CRAS), apoyamos a agricultores, emprendedores y pescadores artesanales, y financiamos proyectos educativos, de salud y deportivos, como el primer centro de diálisis de Huasco.</p>
+      <ul class="chips" aria-label="Programas"><li>Agricultores</li><li>Emprendedores</li><li>Pescadores artesanales</li><li>Educación</li><li>Salud</li><li>Deporte</li></ul>
+      <div class="ctas" style="align-items:center"><a class="btn btn-primary" href="#/institucional/medio-ambiente">Conoce nuestro compromiso ambiental</a><a class="link" href="#/institucional/comunicados">Noticias de la comunidad</a></div>
+    </div>
+  </div></section>
+
+  <section class="sec" aria-labelledby="h-val"><div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Lo que nos guía</p><h2 id="h-val">Nuestros valores</h2></div><a class="link" href="#/nosotros/valores">Conoce nuestros valores ${svg('arrow', 18)}</a></div>
+    <div class="g g4">${valueTiles(false)}</div>
+  </div></section>
+  ${contactBand()}` };
+}
+
+function pQuienes() {
+  return { title: 'Quiénes somos', notes: 'quienes-somos', group: 'nosotros', slug: 'quienes-somos', body: `
+  ${pageHead('Quiénes somos', [['Nosotros', '#/nosotros/quienes-somos'], ['Quiénes somos']], 'Guacolda Energía SpA es una empresa de generación y venta de electricidad, con más de 30 años de presencia en el sector eléctrico.')}
+  ${subnav('nosotros', 'quienes-somos')}
+  <section class="sec"><div class="wrap split">
+    <div class="stack">
+      <h2>Generación y venta de electricidad</h2>
+      <p>Abastecemos a clientes regulados y a clientes libres minero-industriales y comerciales a lo largo de todo Chile, principalmente en la zona del norte chico.</p>
+      <p>La central termoeléctrica Guacolda, ubicada en Huasco, Región de Atacama, tiene una ubicación estratégica en el Sistema Eléctrico Nacional. Consta de cinco unidades generadoras a carbón, equipadas con tecnología avanzada para el control de emisiones, que permite cumplir rigurosamente con la normativa medioambiental y con los compromisos de sus permisos ambientales.</p>
+      <p>En Guacolda trabajan cerca de 200 personas directas y más de 700 colaboradores contratistas altamente especializados. Además de ser una fuente laboral importante en la región, impulsamos un programa de apoyo social y comunitario con agricultores, emprendedores, pescadores artesanales y proyectos educativos, de salud y deportivos.</p>
+      <p class="meta">${OWNER}</p>
+    </div>
+    ${ph('Foto: dron de la planta', '', 'aspect-ratio:4/3')}
+  </div></section>
+
+  <section class="sec soft" aria-labelledby="h-prop"><div class="wrap">
+    <h2 id="h-prop" style="margin-bottom:32px">Propósito y misión</h2>
+    <div class="g g2">
+      <article class="card"><p class="eyebrow">Propósito</p><p class="play" style="font-size:28px;line-height:1.25">Impulsar el desarrollo a través de la tecnología y el compromiso ambiental.</p></article>
+      <article class="card"><p class="eyebrow">Misión ${TBC} · el sitio actual no publica una misión</p><p class="play" style="font-size:28px;line-height:1.25">Generar energía eléctrica de forma segura, eficiente y confiable, con altos estándares ambientales y una relación cercana con nuestra comunidad.</p></article>
+    </div>
+  </div></section>
+
+  <section class="sec" aria-labelledby="h-hist"><div class="wrap">
+    <h2 id="h-hist" style="margin-bottom:12px">Nuestra historia ${TBC}</h2>
+    <p class="lead" style="margin-bottom:44px">Hitos tentativos: fechas y descripciones a validar con el cliente.</p>
+    <ol class="tl">
+      <li><span class="yr">1992</span>Se constituye la sociedad Empresa Eléctrica Guacolda.</li>
+      <li><span class="yr">1995</span>Entra en operación la Unidad 1 de la central en Huasco.</li>
+      <li><span class="yr">1996</span>Inicia operación la Unidad 2.</li>
+      <li><span class="yr">2009–2010</span>Se incorporan las Unidades 3 y 4.</li>
+      <li><span class="yr">2015</span>Entra en operación la Unidad 5.</li>
+    </ol>
+  </div></section>
+
+  <section class="sec soft" aria-labelledby="h-ubi"><div class="wrap">
+    <h2 id="h-ubi" style="margin-bottom:32px">Dónde estamos</h2>
+    <div class="split" style="align-items:stretch">
+      ${ph('Mapa: Chile con la central en Huasco (Atacama) y oficinas en Las Condes (Santiago)', '', 'min-height:340px')}
+      <div class="stack">
+        <article class="card" style="flex-direction:row;gap:16px"><div class="ico">${svg('bolt', 24)}</div><div><h3>Central Guacolda</h3><p>Isla Guacolda N°100, Huasco, Región de Atacama</p></div></article>
+        <article class="card" style="flex-direction:row;gap:16px"><div class="ico">${svg('pin', 24)}</div><div><h3>Oficinas corporativas</h3><p>Apoquindo 3472, Of. 701, Las Condes, Santiago</p></div></article>
+        <div class="ctas"><a class="btn btn-ghost" href="#/nosotros/nuestra-mirada">Nuestra mirada</a><a class="btn btn-ghost" href="#/nosotros/directorio">Directorio</a></div>
+      </div>
+    </div>
+  </div></section>` };
+}
+
+function pMirada() {
+  return { title: 'Nuestra mirada', notes: 'nuestra-mirada', group: 'nosotros', slug: 'nuestra-mirada', body: `
+  ${pageHead('Nuestra mirada', [['Nosotros', '#/nosotros/quienes-somos'], ['Nuestra mirada']])}
+  ${subnav('nosotros', 'nuestra-mirada')}
+  <section class="sec"><div class="wrap">
+    <p class="quote">Impulsar el desarrollo a través de la tecnología y el compromiso ambiental.</p>
+    <p class="lead" style="margin-top:24px">Impulsar el desarrollo y el rol social en la zona de Huasco.</p>
+    <div class="g g2" style="margin-top:40px">
+      <p>Chile vive una transición energética que exige generación segura y confiable mientras el sistema incorpora nuevas fuentes. Guacolda asume ese rol invirtiendo en tecnología, como el proyecto de co-combustión de amoníaco verde, parte de la Acción 53 del Plan de Acción Hidrógeno Verde 2023-2030. ${TBC}</p>
+      <p>Consideramos que un pilar de una transición energética justa y responsable es cuidar las fuentes de empleo y la actividad económica de las zonas de transición, como la provincia de Huasco.</p>
+    </div>
+  </div></section>
+  <section aria-label="Imagen institucional">${ph('Textura: energía/electricidad', '', 'height:340px;border-left:0;border-right:0')}</section>
+  <section class="sec" aria-labelledby="h-pil"><div class="wrap">
+    <h2 id="h-pil" style="margin-bottom:32px">Los ejes de nuestra mirada</h2>
+    <div class="g g3">
+      <article class="card"><div class="ico">${svg('chip', 26)}</div><h3>Tecnología</h3><p>Innovación y uso de tecnologías de punta para mejorar la eficiencia y la sostenibilidad.</p></article>
+      <article class="card"><div class="ico">${svg('bolt', 26)}</div><h3>Industrias</h3><p>Liderazgo y contribución significativa en el sector eléctrico.</p></article>
+      <article class="card"><div class="ico">${svg('people', 26)}</div><h3>Comunidad</h3><p>Compromiso con el desarrollo y bienestar de las comunidades locales.</p></article>
+      <article class="card"><div class="ico">${svg('pin', 26)}</div><h3>Identidad local</h3><p>Fuerte conexión y responsabilidad con las localidades donde operamos.</p></article>
+      <article class="card"><div class="ico">${svg('shield', 26)}</div><h3>Expertise</h3><p>Conocimiento y especialización que respaldan nuestra capacidad operativa y estratégica.</p></article>
+    </div>
+  </div></section>` };
+}
+
+function pPeople(kind) {
+  const isBoard = kind === 'directorio';
+  const list = isBoard ? BOARD : EXEC;
+  const title = isBoard ? 'Directorio' : 'Plana Ejecutiva';
+  const intro = isBoard
+    ? 'El directorio de Guacolda Energía SpA está conformado por 5 personas.'
+    : 'Nuestro equipo ejecutivo lidera la gestión de la compañía, en Huasco y en Santiago.';
+  return { title, notes: kind, group: 'nosotros', slug: kind, body: `
+  ${pageHead(title, [['Nosotros', '#/nosotros/quienes-somos'], [title]], intro)}
+  ${subnav('nosotros', kind)}
+  <section class="sec"><div class="wrap">
+    <p class="meta" style="margin-bottom:28px">Nombres y cargos del sitio actual. Fotografías y biografías ${TBC} · se cargan desde el CMS.</p>
+    <div class="g g4">
+      ${list.map(([cargo, name, prof], i) => `
+      <article class="person">
+        ${ph('Foto: retrato de ' + name + ' mirando a cámara')}
+        <div><p class="name">${name}</p><p class="meta">${cargo}${prof ? '<br>' + prof : ''}</p></div>
+        <button type="button" class="btn btn-ghost btn-sm" data-bio="${kind}:${i}" aria-haspopup="dialog">Ver biografía <span class="sr">de ${name}</span></button>
+      </article>`).join('')}
+    </div>
+  </div></section>` };
+}
+
+function pValores() {
+  return { title: 'Valores corporativos', notes: 'valores', group: 'nosotros', slug: 'valores', body: `
+  ${pageHead('Valores corporativos', [['Nosotros', '#/nosotros/quienes-somos'], ['Valores corporativos']], 'Cuatro valores que guían cómo trabajamos, cómo decidimos y cómo nos relacionamos.')}
+  ${subnav('nosotros', 'valores')}
+  <section class="sec"><div class="wrap"><div class="g g2">${valueTiles(true)}</div></div></section>
+  <section class="sec soft"><div class="wrap split">
+    ${ph('Foto: colaboradores en terreno con EPP', '', 'aspect-ratio:4/3')}
+    <div class="stack">
+      <h2>Valores que se viven en terreno</h2>
+      <p>Nuestros valores se traducen en conductas concretas descritas en el Código de Ética y Conducta, que aplica a colaboradores, directores y contratistas.</p>
+      ${dlBtn({ name: 'Código de Ética y Conducta', size: '1,2 MB' }, false)}
+    </div>
+  </div></section>` };
+}
+
+function invRows(key) {
+  const d = INV[key];
+  const f = d.docs.filter(x => (S.inv.year === 'all' || x.year == S.inv.year) && (S.inv.period === 'all' || x.kind === S.inv.period));
+  const shown = f.slice(0, S.inv.shown);
+  const newest = d.docs[0];
+  const rows = shown.map(x => `
+    <tr>
+      <td class="name">${x.name.replace('[POR CONFIRMAR]', TBC)} ${x === newest ? '<span class="badge new">Más reciente</span>' : ''}</td>
+      <td data-label="Tipo">${x.tipo}</td>
+      <td data-label="Período">${x.periodo}</td>
+      <td data-label="Publicación"><time>${x.pub}</time></td>
+      <td data-label="Peso">PDF · ${x.size}</td>
+      <td class="act">${dlBtn(x)}</td>
+    </tr>`).join('');
+  return `
+    <p class="result-count" role="status" aria-live="polite">Mostrando ${shown.length} de ${f.length} documentos</p>
+    ${f.length ? `<table class="doc-table"><caption class="sr">Documentos de ${d.t}</caption>
+      <thead><tr><th scope="col">Documento</th><th scope="col">Tipo</th><th scope="col">Período</th><th scope="col">Publicación</th><th scope="col">Peso</th><th scope="col"><span class="sr">Acción</span></th></tr></thead>
+      <tbody>${rows}</tbody></table>` : '<p class="empty">No hay documentos para los filtros seleccionados.</p>'}
+    ${f.length > shown.length ? `<div class="more-wrap"><button type="button" class="btn btn-ghost" data-more>Cargar más documentos</button></div>` : ''}`;
+}
+
+function pInv(key) {
+  const d = INV[key];
+  const top = d.docs[0];
+  const years = [...new Set(d.docs.map(x => x.year))].sort((a, b) => b - a);
+  const kinds = [...new Set(d.docs.map(x => x.kind))];
+  return { title: d.t, notes: 'inv', group: 'inversionistas', slug: key, key, body: `
+  ${pageHead(d.t, [['Inversionistas', '#/inversionistas/estados-financieros'], [d.t]], d.intro)}
+  ${subnav('inversionistas', key)}
+  <section class="sec tight"><div class="wrap">
+    <h2 class="sr">Documento más reciente</h2>
+    <article class="feat" aria-label="Documento más reciente">
+      <div class="fileico" aria-hidden="true">PDF</div>
+      <div><span class="badge new">Más reciente</span><h3 style="margin-top:8px">${top.name.replace('[POR CONFIRMAR]', TBC)}</h3><p class="meta">${top.tipo} · ${top.periodo} · Publicado el ${top.pub} · ${top.size}</p></div>
+      ${dlBtn(top, false)}
+    </article>
+
+    <form class="filters" aria-label="Filtrar documentos" onsubmit="return false">
+      <div class="field"><label for="f-year">Año</label>
+        <select id="f-year" data-inv="year"><option value="all">Todos los años</option>${years.map(y => `<option value="${y}" ${S.inv.year == y ? 'selected' : ''}>${y}</option>`).join('')}</select></div>
+      <div class="field"><label for="f-period">Período</label>
+        <select id="f-period" data-inv="period"><option value="all">Todos los períodos</option>${kinds.map(k => `<option value="${k}" ${S.inv.period === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
+      <button type="button" class="btn btn-ghost btn-sm" data-inv-reset>Limpiar filtros</button>
+    </form>
+    <div id="inv-list">${invRows(key)}</div>
+    <p class="meta" style="margin-top:40px">Títulos y períodos del sitio actual; fechas de publicación y pesos ilustrativos ${TBC}. ${OWNER}</p>
+    ${key === 'earning-reports' ? `<p class="meta" style="margin-top:8px">El sitio actual publica Earning Reports solo hasta el 4Q 2024 ${TBC}</p>` : ''}
+  </div></section>` };
+}
+
+function pAmbiente() {
+  const docs = ['Agosto 2026', 'Julio 2026', 'Junio 2026', 'Mayo 2026', 'Abril 2026', 'Marzo 2026'].map((m, i) => ({ name: 'Indicadores Medioambientales ' + m, size: size(2026, i, 0.5) }));
+  return { title: 'Medio Ambiente', notes: 'medio-ambiente', group: 'institucional', slug: 'medio-ambiente', body: `
+  ${pageHead('Medio Ambiente', [['Institucional', '#/institucional/medio-ambiente'], ['Medio Ambiente']], 'Operar con altos estándares ambientales es parte de nuestra forma de generar energía.')}
+  ${subnav('institucional', 'medio-ambiente')}
+  <section class="sec"><div class="wrap split">
+    <div class="stack">
+      <h2>Nuestro compromiso ambiental</h2>
+      <p>Las cinco unidades de la central Guacolda cuentan con tecnología de última generación para el control de emisiones, lo que permite cumplir rigurosamente con la normativa medioambiental y con los compromisos adquiridos en nuestros permisos ambientales.</p>
+      <p>Publicamos mensualmente nuestros indicadores medioambientales y participamos en el Consejo para la Recuperación Ambiental y Social de Huasco (CRAS).</p>
+    </div>
+    ${ph('Foto: dron de la planta y entorno costero', '', 'aspect-ratio:4/3')}
+  </div></section>
+
+  <section class="sec soft" aria-labelledby="h-comp"><div class="wrap">
+    <h2 id="h-comp" style="margin-bottom:32px">Compromisos ${TBC}</h2>
+    <div class="g g4">
+      <article class="card"><div class="ico">${svg('chip', 24)}</div><h3>Monitoreo continuo de emisiones</h3><p class="meta">Sistemas de medición en línea en todas las unidades.</p></article>
+      <article class="card"><div class="ico">${svg('leaf', 24)}</div><h3>Calidad del aire en Huasco</h3><p class="meta">Red de estaciones de monitoreo con datos públicos.</p></article>
+      <article class="card"><div class="ico">${svg('shield', 24)}</div><h3>Cumplimiento normativo</h3><p class="meta">Norma de emisión para centrales termoeléctricas y plan de descontaminación local.</p></article>
+      <article class="card"><div class="ico">${svg('people', 24)}</div><h3>Diálogo con la comunidad</h3><p class="meta">Información ambiental compartida con vecinos y autoridades.</p></article>
+    </div>
+    <h3 style="margin:48px 0 20px">Indicadores ambientales</h3>
+    <div class="g g3">
+      <div class="card stat"><span class="num">[N°]</span><span class="lbl">estaciones de monitoreo de calidad del aire</span>${TBC}</div>
+      <div class="card stat"><span class="num">[%]</span><span class="lbl">cumplimiento de la norma de emisión</span>${TBC}</div>
+      <div class="card stat"><span class="num">[N°]</span><span class="lbl">horas de monitoreo continuo al año</span>${TBC}</div>
+    </div>
+  </div></section>
+
+  <section class="sec" aria-labelledby="h-gal"><div class="wrap">
+    <h2 id="h-gal" style="margin-bottom:32px">Galería</h2>
+    <div class="g g3">
+      ${['Foto: estación de monitoreo de calidad del aire', 'Foto: colaboradores en terreno con EPP', 'Foto: borde costero de Huasco', 'Foto: comunidad local, tono cálido', 'Foto: instalación toma nocturna', 'Textura: energía/electricidad'].map(l => ph(l, '', 'aspect-ratio:4/3;min-height:0')).join('')}
+    </div>
+  </div></section>
+
+  <section class="sec soft" aria-labelledby="h-docs"><div class="wrap">
+    <h2 id="h-docs" style="margin-bottom:8px">Indicadores medioambientales</h2>
+    <p class="meta" style="margin-bottom:24px">Publicación mensual. El sitio actual tiene informes desde diciembre de 2024; se muestran los 6 más recientes.</p>
+    <ul class="doclist">${docs.map(d => `<li><div class="fileico" aria-hidden="true">PDF</div><div class="grow"><p class="t">${d.name}</p><p class="meta">PDF · ${d.size}</p></div>${dlBtn(d)}</li>`).join('')}</ul>
+    <div class="more-wrap"><button type="button" class="btn btn-ghost" data-page>Ver todos los indicadores</button></div>
+  </div></section>` };
+}
+
+function pPrevencion() {
+  const docs = ['Política de Prevención de Delitos', 'Política Anticorrupción', 'Política de Conflicto de Interés', 'Política de correcto relacionamiento con autoridades', 'Política de Donaciones Corporativas y Aportes de Carácter Social', 'Política del sistema de gestión integrado', 'CGU-CI-P-01 Procedimiento Canal de Denuncia', 'CGU-COM-P-02 Procedimiento Creación y Mantención de Proveedores', 'CGU-RH-G-01 Guía de Valores', 'Reglamento del Comité de Ética']
+    .map((name, i) => ({ name, size: size(2026, i, 0.3) }));
+  return { title: 'Prevención de Delitos', notes: 'prevencion-de-delitos', group: 'institucional', slug: 'prevencion-de-delitos', body: `
+  ${pageHead('Prevención de Delitos', [['Institucional', '#/institucional/medio-ambiente'], ['Prevención de Delitos']], 'Actuar con integridad también significa prevenir, detectar y responder ante conductas indebidas.')}
+  ${subnav('institucional', 'prevencion-de-delitos')}
+  <section class="sec"><div class="wrap split" style="align-items:start">
+    <div class="prose">
+      <h2 style="margin-top:0">Modelo de Prevención de Delitos</h2>
+      <p>En virtud de la normativa vigente, y en particular de la Ley N° 20.393 sobre responsabilidad penal de las personas jurídicas, la Ley N° 20.607 que sanciona prácticas de acoso laboral y otras normas aplicables en materia de corrupción, soborno y deberes de confidencialidad, Guacolda Energía ha adoptado un Modelo de Prevención de Delitos con sus políticas y procedimientos.</p>
+      <p>El modelo establece las políticas, controles y responsables para prevenir estos delitos y considera las futuras modificaciones legales que puedan afectar a la compañía.</p>
+      <h3>Componentes del modelo</h3>
+      <ul>
+        <li>Encargado de Prevención de Delitos, con autonomía y reporte directo al Directorio.</li>
+        <li>Matriz de riesgos y controles por proceso.</li>
+        <li>Código de Ética, políticas y procedimientos.</li>
+        <li>Capacitación periódica a colaboradores y contratistas.</li>
+        <li>Canal de denuncias confidencial y procedimiento de investigación.</li>
+      </ul>
+    </div>
+    <aside class="card" aria-labelledby="h-epd">
+      <h3 id="h-epd">Oficial de Cumplimiento</h3>
+      <p>Ingeborg Rutherford<br><span class="meta">Fiscal y Oficial de Cumplimiento</span></p>
+      <p class="meta">¿Es también la Encargada de Prevención de Delitos? ${TBC}</p>
+    </aside>
+  </div></section>
+
+  <section class="band" aria-labelledby="h-den"><div class="wrap band-in">
+    <div style="max-width:680px">
+      <h2 id="h-den">Canal de denuncias</h2>
+      <p style="margin-top:12px">Si conoces una conducta que pueda infringir la ley o nuestro Código de Ética, infórmala. Tu denuncia es confidencial, puede ser anónima y no habrá represalias.</p>
+      <p style="margin-top:10px;font-size:14px">El canal es administrado por un proveedor externo (Resguarda) y se abre en una pestaña nueva.</p>
+    </div>
+    <a class="btn btn-primary" href="${EXT}" target="_blank" rel="noopener noreferrer">Ir al canal de denuncias ${svg('ext', 18)}<span class="sr"> (sitio externo, se abre en una pestaña nueva)</span></a>
+  </div></section>
+
+  <section class="sec" aria-labelledby="h-pdocs"><div class="wrap">
+    <h2 id="h-pdocs" style="margin-bottom:24px">Documentos</h2>
+    <ul class="doclist">${docs.map(d => `<li><div class="fileico" aria-hidden="true">PDF</div><div class="grow"><p class="t">${d.name}</p><p class="meta">PDF · ${d.size}</p></div>${dlBtn(d)}</li>`).join('')}</ul>
+  </div></section>` };
+}
+
+function newsResults() {
+  const q = S.news.q.trim().toLowerCase();
+  const f = NEWS.filter(n => (S.news.year === 'all' || n.d.endsWith(S.news.year)) && (!q || (n.t + ' ' + n.x).toLowerCase().includes(q)));
+  return `<p class="result-count" role="status" aria-live="polite">${f.length} comunicado${f.length === 1 ? '' : 's'}</p>
+    ${f.length ? `<div class="g g3">${f.map(n => newsCard(n, 'h2')).join('')}</div>` : '<p class="empty">No encontramos comunicados con esos criterios.</p>'}`;
+}
+
+function pComunicados() {
+  const years = [...new Set(NEWS.map(n => n.d.slice(-4)))];
+  return { title: 'Comunicados', notes: 'comunicados', group: 'institucional', slug: 'comunicados', body: `
+  ${pageHead('Comunicados', [['Institucional', '#/institucional/medio-ambiente'], ['Comunicados']], 'Noticias, hechos relevantes y novedades de Guacolda Energía y su relación con la comunidad.')}
+  ${subnav('institucional', 'comunicados')}
+  <section class="sec tight"><div class="wrap">
+    <form class="filters" style="margin-top:0" role="search" aria-label="Buscar comunicados" onsubmit="return false">
+      <div class="field" style="flex:1;min-width:220px"><label for="n-q">Buscar</label><input type="search" id="n-q" placeholder="Ej.: memoria, Huasco, resultados" value="${S.news.q}" data-news="q"></div>
+      <div class="field"><label for="n-y">Año</label><select id="n-y" data-news="year"><option value="all">Todos</option>${years.map(y => `<option ${S.news.year === y ? 'selected' : ''}>${y}</option>`).join('')}</select></div>
+    </form>
+    <div id="news-grid">${newsResults()}</div>
+    <nav class="pager" aria-label="Paginación"><button type="button" aria-label="Página anterior" disabled>‹</button><button type="button" aria-current="page">1</button><button type="button" data-page>2</button><button type="button" data-page>3</button><button type="button" aria-label="Página siguiente" data-page>›</button></nav>
+  </div></section>` };
+}
+
+function pFicha(slug) {
+  const n = NEWS.find(x => x.slug === slug) || NEWS[0];
+  const rel = NEWS.filter(x => x !== n && x.cat === n.cat).concat(NEWS.filter(x => x !== n && x.cat !== n.cat)).slice(0, 3);
+  return { title: n.t, notes: 'ficha', group: 'institucional', slug: 'comunicados', body: `
+  <section class="phead"><div class="wrap article">
+    <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="#/inicio">Inicio</a></li><li>Institucional</li><li><a href="#/institucional/comunicados">Comunicados</a></li><li><span aria-current="page">Comunicado</span></li></ol></nav>
+    <p class="meta"><time>${n.d}</time> ${n.real ? TBC : '<span class="tbc">[EJEMPLO]</span>'} · <span class="badge">${n.cat}</span></p>
+    <h1 id="page-title" tabindex="-1" style="font-size:44px;margin-top:12px">${n.t}</h1>
+    <p class="lead">${n.x.replace(/\[.*POR CONFIRMAR\]/, TBC)}</p>
+  </div></section>
+  <article class="sec tight"><div class="wrap article">
+    ${ph('Foto: ' + n.img.replace(/^Foto: /, '') + ' (imagen principal, 16:9)', '', 'aspect-ratio:16/9')}
+    <p class="meta" style="margin-top:8px">Pie de foto: descripción breve de la imagen. ${TBC}</p>
+    <div class="prose" style="margin-top:32px">
+      ${n.body || `<p>Huasco, ${n.d}. Texto de ejemplo del cuerpo del comunicado: el editor lo escribe en el CMS con formato (subtítulos, listas, citas, enlaces). ${TBC}</p>
+      <p>Guacolda Energía, empresa de generación y venta de electricidad con más de 30 años de presencia en el sector eléctrico, informó esta iniciativa como parte de su compromiso con la seguridad, el medio ambiente y el desarrollo de la comunidad de Huasco.</p>
+      <h2>Principales aspectos</h2>
+      <ul><li>Primer punto destacado del comunicado.</li><li>Segundo punto con un dato relevante para prensa.</li><li>Tercer punto con próximos pasos.</li></ul>`}
+      <blockquote>«Cita del vocero o del Gerente General que resume el mensaje principal del comunicado.» <br><span style="font-style:normal;font-size:15px">— Marco Arróspide, Gerente General (cita de ejemplo) ${TBC}</span></blockquote>
+    </div>
+    <section aria-labelledby="h-adj" style="margin-top:40px">
+      <h2 id="h-adj" style="font-size:22px;margin-bottom:14px">Documentos adjuntos</h2>
+      <ul class="doclist"><li><div class="fileico" aria-hidden="true">PDF</div><div class="grow"><p class="t">${n.t} (versión PDF)</p><p class="meta">PDF · 0,4 MB</p></div>${dlBtn({ name: n.t + ' (versión PDF)', size: '0,4 MB' })}</li></ul>
+    </section>
+    <div class="share" style="margin-top:32px"><span class="flabel">Compartir:</span>
+      ${['LinkedIn', 'X', 'WhatsApp'].map(s => `<button type="button" class="btn btn-ghost btn-sm" data-share="${s}">${s}</button>`).join('')}
+      <button type="button" class="btn btn-ghost btn-sm" data-share="copiar">${svg('link', 18)} Copiar enlace</button>
+    </div>
+    <p style="margin-top:28px"><a class="link" href="#/institucional/comunicados">Volver a comunicados</a></p>
+  </div></article>
+  <section class="sec soft" aria-labelledby="h-rel"><div class="wrap">
+    <h2 id="h-rel" style="margin-bottom:28px">Comunicados relacionados</h2>
+    <div class="g g3">${rel.map(x => newsCard(x)).join('')}</div>
+  </div></section>` };
+}
+
+function pContacto() {
+  return { title: 'Contacto', notes: 'contacto', group: 'contacto', body: `
+  ${pageHead('Contacto', [['Contacto']], 'Escríbenos y derivaremos tu consulta al área correspondiente. Respondemos en un plazo de 3 días hábiles. ' + TBC)}
+  <section class="sec"><div class="wrap split" style="align-items:start">
+    <div id="form-wrap">
+      <h2 style="margin-bottom:8px">Envíanos un mensaje</h2>
+      <p class="meta" style="margin-bottom:24px">Los campos marcados con <span class="req" aria-hidden="true">*</span> son obligatorios.</p>
+      <form class="form" id="contact-form" novalidate>
+        <div class="field"><label for="c-name">Nombre <span class="req" aria-hidden="true">*</span></label><input type="text" id="c-name" autocomplete="name" required></div>
+        <div class="field"><label for="c-mail">Correo electrónico <span class="req" aria-hidden="true">*</span></label><input type="email" id="c-mail" autocomplete="email" required></div>
+        <div class="field"><label for="c-co">Empresa u organización <span class="meta">(opcional)</span></label><input type="text" id="c-co" autocomplete="organization"></div>
+        <div class="field"><label for="c-mot">Motivo de contacto <span class="req" aria-hidden="true">*</span></label>
+          <select id="c-mot" required><option value="">Selecciona un motivo</option><option>Inversionistas</option><option>Prensa y medios</option><option>Comunidad</option><option>Proveedores</option><option>Trabaja con nosotros</option><option>Otro</option></select></div>
+        <div class="field full"><label for="c-sub">Asunto <span class="req" aria-hidden="true">*</span></label><input type="text" id="c-sub" required></div>
+        <div class="field full"><label for="c-msg">Mensaje <span class="req" aria-hidden="true">*</span></label><textarea id="c-msg" required></textarea></div>
+        <div class="field full"><label class="check"><input type="checkbox" id="c-ok" required><span>He leído y acepto la <a href="#/legal/politica-de-privacidad">Política de privacidad</a>. <span class="req" aria-hidden="true">*</span></span></label></div>
+        <p class="full meta" id="form-err" role="alert"></p>
+        <div class="full"><button type="submit" class="btn btn-primary">Enviar mensaje</button></div>
+      </form>
+      <p class="meta" style="margin-top:24px">Para denuncias usa el ${denLink('link', 'canal de denuncias')}: es confidencial y puede ser anónimo.</p>
+    </div>
+    <div class="stack">
+      <article class="card" style="flex-direction:row;gap:16px"><div class="ico">${svg('mail', 24)}</div><div><h3>Contacto general</h3><p>contacto@eguacolda.cl</p><p>+56 51 2564000</p><p class="meta">Correo con dominio «eguacolda.cl», distinto del sitio ${TBC}</p></div></article>
+      <article class="card" style="flex-direction:row;gap:16px"><div class="ico">${svg('pin', 24)}</div><div><h3>Oficinas corporativas</h3><p>Avda. Apoquindo 3472, Of. 701<br>Las Condes, Santiago</p></div></article>
+      <article class="card" style="flex-direction:row;gap:16px"><div class="ico">${svg('bolt', 24)}</div><div><h3>Central Guacolda</h3><p>Isla Guacolda N°100<br>Huasco, Región de Atacama</p></div></article>
+      ${ph('Mapa: ubicación de oficinas (Las Condes) y central (Huasco)', '', 'min-height:260px')}
+    </div>
+  </div></section>` };
+}
+
+function pLegal(slug) {
+  const d = LEGAL[slug] || LEGAL['politica-de-privacidad'];
+  const k = LEGAL[slug] ? slug : 'politica-de-privacidad';
+  return { title: d.t, notes: 'legal', group: 'legal', body: `
+  ${pageHead(d.t, [['Información legal'], [d.t]], 'Última actualización: 01-12-2026 ' + TBC)}
+  <section class="sec"><div class="wrap legal">
+    <aside aria-labelledby="h-idx"><p class="flabel" id="h-idx">En esta página</p>
+      <ol>${d.secs.map((s, i) => `<li><a href="#/legal/${k}" data-scroll="lg-${i}">${s}</a></li>`).join('')}</ol>
+      <p class="meta" style="margin-top:14px">Otras páginas legales:</p>
+      <ul style="padding-left:18px;font-size:14px;margin:6px 0 0">${Object.entries(LEGAL).filter(([x]) => x !== k).map(([x, v]) => `<li><a href="#/legal/${x}">${v.t}</a></li>`).join('')}</ul>
+    </aside>
+    <div class="prose" style="max-width:760px">
+      <p class="meta">Texto legal de referencia ${TBC} por el área legal del cliente. Marco normativo de referencia: Ley N° 19.628 y Ley N° 21.719 sobre protección de datos personales.</p>
+      ${d.secs.map((s, i) => `
+        <h2 id="lg-${i}" tabindex="-1">${i + 1}. ${s}</h2>
+        <p>Guacolda Energía SpA, con domicilio en Apoquindo 3472, Of. 701, Las Condes, describe en esta sección lo relativo a «${s.toLowerCase()}». Este párrafo es un texto tentativo que reemplazará el texto legal definitivo cargado desde el CMS.</p>
+        <p>Segundo párrafo de ejemplo para mostrar la extensión real de una sección legal, con el ancho de lectura y el interlineado definidos para textos largos.</p>`).join('')}
+    </div>
+  </div></section>` };
+}
+
+/* ===================== Router ===================== */
+function resolve(path) {
+  const s = path.split('/').filter(Boolean);
+  if (!s.length) return pIndex();
+  const [a, b, c] = s;
+  if (a === 'inicio') return pHome();
+  if (a === 'contacto') return pContacto();
+  if (a === 'legal') return pLegal(b);
+  if (a === 'nosotros') {
+    if (b === 'quienes-somos') return pQuienes();
+    if (b === 'nuestra-mirada') return pMirada();
+    if (b === 'directorio' || b === 'plana-ejecutiva') return pPeople(b);
+    if (b === 'valores') return pValores();
+  }
+  if (a === 'inversionistas' && INV[b]) return pInv(b);
+  if (a === 'institucional') {
+    if (b === 'medio-ambiente') return pAmbiente();
+    if (b === 'prevencion-de-delitos') return pPrevencion();
+    if (b === 'comunicados') return c ? pFicha(c) : pComunicados();
+  }
+  return pIndex('La ruta «#' + path + '» no existe en el wireframe. Elige una pantalla del mapa del sitio.');
+}
+
+let current = null, lastPath = null;
+function render() {
+  const path = (location.hash.slice(1) || '/').replace(/\/+$/, '') || '/';
+  if (path !== lastPath) { S.inv = { year: 'all', period: 'all', shown: 6 }; S.news = { q: '', year: 'all' }; }
+  const pg = resolve(path);
+  current = pg;
+  const frame = $('#frame');
+  frame.setAttribute('lang', S.lang);
+  const langbar = S.lang === 'en' ? `<div class="langbar" role="status"><div class="wrap">Vista EN: misma estructura y plantillas. El menú y las etiquetas globales ya aparecen en inglés; los contenidos en inglés se cargan desde el CMS (campos localizados).</div></div>` : '';
+  frame.innerHTML = pg.bare ? pg.body : header(pg.group, pg.slug) + `<main id="main">${langbar}${pg.body}</main>` + footer();
+  document.title = pg.title + ' · Wireframe Guacolda Energía';
+  renderNotes(pg.notes, path);
+  const sel = $('#screen-select');
+  sel.value = [...sel.options].some(o => o.value === path) ? path : (path.startsWith('/institucional/comunicados/') ? '/institucional/comunicados/rol-social-y-compromiso-con-la-region' : path.startsWith('/legal') ? '/legal/politica-de-privacidad' : '/');
+  if (path !== lastPath) {
+    window.scrollTo(0, 0);
+    if (!S.first) { const t = $('#page-title'); if (t) t.focus({ preventScroll: true }); }
+  }
+  lastPath = path; S.first = false;
+}
+
+function renderNotes(key, path) {
+  const n = NOTES[key] || NOTES.index;
+  $('#notes-body').innerHTML = `
+    <h2>Notas UX</h2>
+    <p><span class="route">#${path}</span></p>
+    <h3>${n.t}</h3>
+    <ul>${n.n.map(x => `<li>${x.replace('[POR CONFIRMAR]', TBC)}</li>`).join('')}</ul>
+    ${n.cms.length ? `<h3>Administrable desde el CMS</h3><div>${n.cms.map(c => `<span class="cms-tag">${c}</span>`).join('')}</div>` : ''}
+    <h3>Global</h3>
+    <ul><li>Header fijo con menú desplegable, selector ES/EN y botón Contacto; en móvil, hamburguesa con acordeones.</li><li>Footer con columnas del menú, direcciones, legales, canal de denuncias e idioma.</li></ul>`;
+}
+
+/* ===================== Interacciones ===================== */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+function closeDropdowns(except) { document.querySelectorAll('.dd.open').forEach(d => { if (d !== except) { d.classList.remove('open'); d.querySelector('[data-dd]').setAttribute('aria-expanded', 'false'); } }); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a');
+  if (!t) { closeDropdowns(); return; }
+  if (t.dataset.dd) { const li = t.closest('.dd'); const open = !li.classList.contains('open'); closeDropdowns(li); li.classList.toggle('open', open); t.setAttribute('aria-expanded', String(open)); return; }
+  closeDropdowns();
+  if (t.classList.contains('burger')) { const m = $('#mnav'); const open = m.hidden; m.hidden = !open; t.setAttribute('aria-expanded', String(open)); t.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); t.innerHTML = svg(open ? 'close' : 'burger', 22); return; }
+  if (t.dataset.lang) { S.lang = t.dataset.lang; render(); toast(S.lang === 'en' ? 'Idioma: English' : 'Idioma: Español'); return; }
+  if (t.dataset.dev) { S.mobile = t.dataset.dev === 'mobile'; $('#frame').classList.toggle('is-mobile', S.mobile); document.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', String(b === t))); return; }
+  if (t.id === 'notes-toggle' || t.hasAttribute('data-close-notes')) { S.notes = !S.notes; document.body.classList.toggle('notes-open', S.notes); $('#notes-toggle').setAttribute('aria-pressed', String(S.notes)); if (!S.notes) $('#notes-toggle').focus(); return; }
+  if (t.dataset.dl) { toast('Descarga simulada: ' + t.dataset.dl); return; }
+  if (t.dataset.share) { toast(t.dataset.share === 'copiar' ? 'Enlace copiado (simulado)' : 'Compartir en ' + t.dataset.share + ' (simulado)'); return; }
+  if (t.hasAttribute('data-page')) { toast('Paginación de ejemplo: la página 2 cargaría los siguientes 9 comunicados'); return; }
+  if (t.hasAttribute('data-more')) { S.inv.shown += 6; $('#inv-list').innerHTML = invRows(current.key); return; }
+  if (t.hasAttribute('data-inv-reset')) { S.inv = { year: 'all', period: 'all', shown: 6 }; $('#f-year').value = 'all'; $('#f-period').value = 'all'; $('#inv-list').innerHTML = invRows(current.key); return; }
+  if (t.dataset.scroll) { e.preventDefault(); const el = document.getElementById(t.dataset.scroll); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.focus({ preventScroll: true }); } return; }
+  if (t.dataset.focus) { e.preventDefault(); const m = $('#page-title') || $('#main'); if (m) m.focus(); return; }
+  if (t.dataset.bio) { openBio(t.dataset.bio, t); return; }
+  if (t.hasAttribute('data-close-bio')) { $('#bio').close(); return; }
+});
+
+let bioOpener = null;
+function openBio(ref, opener) {
+  const [kind, i] = ref.split(':');
+  const [cargo, name, prof] = (kind === 'directorio' ? BOARD : EXEC)[+i];
+  $('#bio-body').innerHTML = `
+    ${ph('Foto: retrato de ' + name + ' mirando a cámara')}
+    <div class="stack">
+      <p class="eyebrow">${kind === 'directorio' ? 'Directorio' : 'Plana Ejecutiva'}</p>
+      <h2 id="bio-name" style="font-size:28px">${name}</h2>
+      <p class="meta" style="font-weight:600">${cargo}${prof ? ' · ' + prof : ''}</p>
+      <p>Biografía breve: formación, experiencia en el sector energético y cargos anteriores relevantes. Se administra desde el CMS. ${TBC}</p>
+      <p class="meta">${kind === 'directorio' ? 'Director desde [año]' : 'En el cargo desde [año]'} ${TBC}</p>
+    </div>`;
+  $('.bio-close').innerHTML = svg('close', 20);
+  bioOpener = opener;
+  $('#bio').showModal();
+}
+$('#bio').addEventListener('close', () => { if (bioOpener) bioOpener.focus(); });
+$('#bio').addEventListener('click', e => { if (e.target.id === 'bio') $('#bio').close(); });
+
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.inv) { S.inv[el.dataset.inv] = el.value; S.inv.shown = 6; $('#inv-list').innerHTML = invRows(current.key); }
+  if (el.dataset.news === 'year') { S.news.year = el.value; $('#news-grid').innerHTML = newsResults(); }
+  if (el.id === 'screen-select') {
+    if (el.value === 'ext') { window.open(EXT, '_blank', 'noopener'); el.value = lastPath; }
+    else location.hash = el.value;
+  }
+});
+document.addEventListener('input', e => { if (e.target.dataset.news === 'q') { S.news.q = e.target.value; $('#news-grid').innerHTML = newsResults(); } });
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'contact-form') return;
+  e.preventDefault();
+  const f = e.target, bad = [...f.querySelectorAll('[required]')].filter(x => x.type === 'checkbox' ? !x.checked : !x.value.trim() || (x.type === 'email' && !x.checkValidity()));
+  f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+  if (bad.length) {
+    bad.forEach(x => x.setAttribute('aria-invalid', 'true'));
+    $('#form-err').textContent = 'Revisa los campos obligatorios: ' + bad.map(x => f.querySelector(`label[for="${x.id}"]`)?.textContent.replace('*', '').trim() || 'aceptación de la política de privacidad').join(', ') + '.';
+    bad[0].focus(); return;
+  }
+  $('#form-wrap').innerHTML = `<div class="ok" role="status" tabindex="-1" id="ok-msg"><h2 style="font-size:26px">¡Gracias! Recibimos tu mensaje</h2><p style="margin-top:10px">Lo derivamos al área correspondiente y te responderemos en un plazo de 3 días hábiles. ${TBC}</p><p style="margin-top:16px"><a class="link" href="#/inicio">Volver a la portada</a></p></div>`;
+  $('#ok-msg').focus();
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  closeDropdowns();
+  const m = $('#mnav'); if (m && !m.hidden) { $('.burger').click(); $('.burger').focus(); }
+});
+
+/* Selector de pantallas */
+$('#screen-select').innerHTML = `<option value="/">Índice · Mapa del sitio</option>` + SCREENS.map(([g, items]) => `<optgroup label="${g}">${items.map(([r, l]) => `<option value="${r}">${l}${r === 'ext' ? ' ↗' : ''}</option>`).join('')}</optgroup>`).join('');
+
+if (window.innerWidth < 1100) { S.notes = false; document.body.classList.remove('notes-open'); $('#notes-toggle').setAttribute('aria-pressed', 'false'); }
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
