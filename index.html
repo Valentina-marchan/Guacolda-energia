@@ -62,12 +62,13 @@ body.notes-open .notes{display:block}
 /* ---------- Sitio ---------- */
 .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
 .site-header{position:sticky;top:var(--tb);z-index:50;background:#fff;border-bottom:1px solid var(--line)}
-.hdr{display:flex;align-items:center;gap:28px;height:80px}
+.hdr{display:flex;align-items:center;gap:20px;height:80px}
+.mainnav>ul{justify-content:flex-end}
 .logo{font-family:'Play';font-size:22px;text-decoration:none;color:var(--ink2);letter-spacing:.05em;white-space:nowrap;border:1px dashed var(--block);padding:6px 10px}
 .logo b{font-weight:700}.logo span{font-weight:400;letter-spacing:.02em}
 .mainnav{flex:1;height:100%}
 .mainnav>ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;height:100%}
-.nav-top{font:600 15px 'Work Sans',sans-serif;color:var(--ink2);background:none;border:0;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-bottom:3px solid transparent;height:100%}
+.nav-top{font:600 14px 'Work Sans',sans-serif;color:var(--ink2);background:none;border:0;padding:0 10px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-bottom:3px solid transparent;height:100%}
 .nav-top:hover{background:var(--soft)}
 .nav-top.active{border-bottom-color:var(--acc)}
 .nav-top svg{transition:transform .15s}
@@ -93,7 +94,8 @@ body.notes-open .notes{display:block}
 .mnav ul{list-style:none;margin:0 0 12px;padding:0}
 .mnav ul a{display:block;padding:10px 12px;text-decoration:none;color:var(--ink)}
 .mnav ul a[aria-current="page"]{font-weight:600;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--acc)}
-.mnav .m-top{display:block;padding:14px 0;font:600 16px 'Work Sans';color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+.mnav .m-top[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--acc)}
+.mnav .m-top{display:flex;align-items:center;gap:6px;padding:14px 0;font:600 16px 'Work Sans';color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
 .mnav .m-foot{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
 
 .langbar{background:#FFF1DE;border-bottom:1px solid #F2C27E;color:#4A2C00;font-size:14px;padding:10px 0}
@@ -270,7 +272,7 @@ dialog.bio::backdrop{background:rgba(0,0,0,.55)}
 .toast.show{opacity:1}
 
 /* ---------- Adaptación móvil (por ancho del marco, 375 px) ---------- */
-@container site (max-width:900px){
+@container site (max-width:1100px){
  .mainnav,.hdr-actions .lang,.hdr-actions .btn{display:none}
  .burger{display:inline-flex}
  .hdr{height:64px;justify-content:space-between}
@@ -315,7 +317,7 @@ dialog.bio::backdrop{background:rgba(0,0,0,.55)}
 <body class="notes-open">
 
 <div class="toolbar" role="region" aria-label="Controles del wireframe">
-  <a class="tb-title" href="#/">Guacolda Energía <small>· Wireframe navegable v1.1</small></a>
+  <a class="tb-title" href="#/">Guacolda Energía <small>· Wireframe navegable v1.2</small></a>
   <span class="tb-select-wrap"><label class="sr" for="screen-select">Ir a pantalla</label><select id="screen-select"></select></span>
   <span class="tb-spacer"></span>
   <div class="seg" role="group" aria-label="Vista">
@@ -521,7 +523,7 @@ const NOTES = {
     'Accesos a Inversionistas: se alimentan solos con el último documento publicado de cada tipo; nadie los edita a mano en la portada.',
     'Últimos 3 comunicados automáticos por fecha, con «Ver todos» hacia el listado.',
     'Cierre con franja de contacto: salida clara para prensa, comunidad y proveedores. El canal de denuncias queda al alcance sin competir con el CTA principal.',
-    'Menú: el grupo «Inicio y contacto» se reparte entre el logo/Inicio, el botón Contacto del header y el footer (legales y Denuncias), para no tener un desplegable que mezcle portada y formularios.'],
+    'Header igual al sitio actual (pedido del cliente): Nosotros ▾ (Quiénes somos, Directorio, Plana Ejecutiva), Inversionistas ▾ (4 secciones), Medio Ambiente, Prevención de Delitos, Comunicados, Denuncias (externo, pestaña nueva) y botón Contacto. Sin enlace «Inicio»: el logo lleva a la portada.', 'Nuestra mirada y Valores no están en el menú, igual que hoy: se llega desde la subnavegación de Nosotros y desde el footer.'],
     cms: ['Hero (imagen, titular, bajada, CTA)', 'Cifras clave', 'Documentos de inversionistas (automático)', 'Comunicados (automático)', 'Bloque Medio Ambiente y Comunidad', 'Valores'] },
   'quienes-somos': { t: 'Quiénes somos', n: [
     'Responde en orden las preguntas de quien llega sin contexto: qué hace la empresa, para qué existe, de dónde viene y dónde está.',
@@ -600,36 +602,55 @@ const NOTES = {
 };
 
 /* ===================== Componentes globales ===================== */
+/* Menú del header: mismas opciones y orden que el sitio actual (pedido del cliente, 22-12-2026) */
+const HEADER_MENU = [
+  { dd: 'nosotros', es: 'Nosotros', en: 'About us', items: ['quienes-somos', 'directorio', 'plana-ejecutiva'] },
+  { dd: 'inversionistas', es: 'Inversionistas', en: 'Investors', items: ['estados-financieros', 'earning-reports', 'memorias', 'otros-documentos'] },
+  { href: '#/institucional/medio-ambiente', slug: 'medio-ambiente', es: 'Medio Ambiente', en: 'Environment' },
+  { href: '#/institucional/prevencion-de-delitos', slug: 'prevencion-de-delitos', es: 'Prevención de Delitos', en: 'Crime Prevention' },
+  { href: '#/institucional/comunicados', slug: 'comunicados', es: 'Comunicados', en: 'News' },
+  { ext: true, es: 'Denuncias', en: 'Whistleblowing' }
+];
 function header(group, slug) {
-  const groupsHtml = GROUPS.map(g => `
-    <li class="dd" data-group="${g.id}">
-      <button type="button" class="nav-top ${group === g.id ? 'active' : ''}" aria-expanded="false" aria-controls="dd-${g.id}" data-dd="${g.id}">${L(g)} ${svg('chev', 16)}</button>
-      <ul class="dd-menu" id="dd-${g.id}">${g.items.map(i => `<li><a href="#/${g.id}/${i.s}" ${group === g.id && slug === i.s ? 'aria-current="page"' : ''}>${L(i)}</a></li>`).join('')}</ul>
-    </li>`).join('');
-  const mobileHtml = GROUPS.map(g => `
-    <details ${group === g.id ? 'open' : ''}><summary>${L(g)} ${svg('chev', 18)}</summary>
-      <ul>${g.items.map(i => `<li><a href="#/${g.id}/${i.s}" ${group === g.id && slug === i.s ? 'aria-current="page"' : ''}>${L(i)}</a></li>`).join('')}</ul>
-    </details>`).join('');
+  const itemOf = (gid, s) => GROUPS.find(g => g.id === gid).items.find(i => i.s === s);
+  const cur = (gid, s) => group === gid && slug === s ? 'aria-current="page"' : '';
+  const extIcon = `${svg('ext', 14)}<span class="sr"> (sitio externo, se abre en una pestaña nueva)</span>`;
+  const desk = HEADER_MENU.map(m => {
+    if (m.dd) return `
+    <li class="dd">
+      <button type="button" class="nav-top ${group === m.dd ? 'active' : ''}" aria-expanded="false" aria-controls="dd-${m.dd}" data-dd="${m.dd}">${L(m)} ${svg('chev', 16)}</button>
+      <ul class="dd-menu" id="dd-${m.dd}">${m.items.map(s => `<li><a href="#/${m.dd}/${s}" ${cur(m.dd, s)}>${L(itemOf(m.dd, s))}</a></li>`).join('')}</ul>
+    </li>`;
+    if (m.ext) return `<li><a class="nav-top" href="${EXT}" target="_blank" rel="noopener noreferrer">${L(m)} ${extIcon}</a></li>`;
+    const on = group === 'institucional' && slug === m.slug;
+    return `<li><a class="nav-top ${on ? 'active' : ''}" href="${m.href}" ${on ? 'aria-current="page"' : ''}>${L(m)}</a></li>`;
+  }).join('');
+  const mob = HEADER_MENU.map(m => {
+    if (m.dd) return `
+    <details ${group === m.dd ? 'open' : ''}><summary>${L(m)} ${svg('chev', 18)}</summary>
+      <ul>${m.items.map(s => `<li><a href="#/${m.dd}/${s}" ${cur(m.dd, s)}>${L(itemOf(m.dd, s))}</a></li>`).join('')}</ul>
+    </details>`;
+    if (m.ext) return `<a class="m-top" href="${EXT}" target="_blank" rel="noopener noreferrer">${L(m)} ${extIcon}</a>`;
+    const on = group === 'institucional' && slug === m.slug;
+    return `<a class="m-top" href="${m.href}" ${on ? 'aria-current="page"' : ''}>${L(m)}</a>`;
+  }).join('');
   const lang = `<div class="lang" role="group" aria-label="${L(UI.idioma)}"><button type="button" data-lang="es" aria-pressed="${S.lang === 'es'}" lang="es">ES</button><button type="button" data-lang="en" aria-pressed="${S.lang === 'en'}" lang="en">EN</button></div>`;
   return `
   <a class="skip" href="#/" data-focus="main">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap hdr">
-      <a class="logo" href="#/inicio" aria-label="Guacolda energía, ir a la portada"><b>GUACOLDA</b> <span>energía</span></a>
-      <nav class="mainnav" aria-label="Principal"><ul>
-        <li><a class="nav-top ${group === 'inicio' ? 'active' : ''}" href="#/inicio" ${group === 'inicio' ? 'aria-current="page"' : ''}>${L(UI.inicio)}</a></li>
-        ${groupsHtml}
-      </ul></nav>
+      <a class="logo" href="#/inicio" aria-label="Guacolda energía, ir a la portada" ${group === 'inicio' ? 'aria-current="page"' : ''}><b>GUACOLDA</b> <span>energía</span></a>
+      <nav class="mainnav" aria-label="Principal"><ul>${desk}</ul></nav>
       <div class="hdr-actions">
-        ${lang}
         <a class="btn btn-primary btn-sm" href="#/contacto" ${group === 'contacto' ? 'aria-current="page"' : ''}>${L(UI.contacto)}</a>
+        ${lang}
         <button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menú">${svg('burger', 22)}</button>
       </div>
     </div>
     <nav class="mnav" id="mnav" aria-label="Menú móvil" hidden>
       <a class="m-top" href="#/inicio">${L(UI.inicio)}</a>
-      ${mobileHtml}
-      <div class="m-foot">${lang}<a class="btn btn-primary btn-sm" href="#/contacto">${L(UI.contacto)}</a></div>
+      ${mob}
+      <div class="m-foot"><a class="btn btn-primary btn-sm" href="#/contacto">${L(UI.contacto)}</a>${lang}</div>
     </nav>
   </header>`;
 }
@@ -714,7 +735,7 @@ function pIndex(msg = '') {
     ${msg ? `<p class="langbar" style="padding:10px 14px;border-radius:4px;margin-bottom:20px">${msg}</p>` : ''}
     <p class="eyebrow">Delta Digital · Rediseño guacoldaenergia.cl</p>
     <h1 id="page-title" tabindex="-1">Wireframe navegable — Sitio corporativo Guacolda Energía</h1>
-    <div class="idx-meta"><span>Fidelidad media · escala de grises</span><span>Next.js + Payload CMS</span><span>Bilingüe ES / EN</span><span>Versión 1.1 · 11-12-2026 · datos del sitio actual incorporados</span></div>
+    <div class="idx-meta"><span>Fidelidad media · escala de grises</span><span>Next.js + Payload CMS</span><span>Bilingüe ES / EN</span><span>Versión 1.2 · 22-12-2026 · header según sitio actual</span></div>
     <div class="idx-legend">
       <span><span class="sw" style="background:#FB9105"></span>Acento naranjo: CTA, enlaces y estados activos</span>
       <span>${TBC} Contenido tentativo a validar</span>
@@ -1213,7 +1234,7 @@ function renderNotes(key, path) {
     <ul>${n.n.map(x => `<li>${x.replace('[POR CONFIRMAR]', TBC)}</li>`).join('')}</ul>
     ${n.cms.length ? `<h3>Administrable desde el CMS</h3><div>${n.cms.map(c => `<span class="cms-tag">${c}</span>`).join('')}</div>` : ''}
     <h3>Global</h3>
-    <ul><li>Header fijo con menú desplegable, selector ES/EN y botón Contacto; en móvil, hamburguesa con acordeones.</li><li>Footer con columnas del menú, direcciones, legales, canal de denuncias e idioma.</li></ul>`;
+    <ul><li>Header fijo con las opciones del sitio actual: Nosotros ▾, Inversionistas ▾, Medio Ambiente, Prevención de Delitos, Comunicados, Denuncias ↗, Contacto y selector ES/EN. En móvil, hamburguesa con acordeones para los dos desplegables.</li><li>Footer con columnas del menú, direcciones, legales, canal de denuncias e idioma.</li></ul>`;
 }
 
 /* ===================== Interacciones ===================== */
